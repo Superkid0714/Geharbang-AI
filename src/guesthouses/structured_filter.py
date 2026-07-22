@@ -23,123 +23,69 @@ ADDRESS_REGION_KEYWORDS = {
     "제주시": ["제주시", "제주 시내", "제주공항", "제주공항 근처", "공항 근처", "시내"],
 }
 
-ROOM_TYPE_KEYWORDS = {
-    "여성전용": ["여성전용", "여성 전용", "여성 도미토리", "여자 도미토리", "여자방", "여성 객실"],
-    "남성전용": ["남성전용", "남성 전용", "남성 도미토리", "남자 도미토리", "남자방", "남성 객실"],
-    "기타": ["혼성", "혼성 도미토리", "남녀공용", "남녀 공용"],
+ALLOWED_HARD_MOODS = {
+    "바닷가",
+    "동물",
+    "대규모파티",
+    "소규모파티",
+    "파티X",
+    "한달살이",
 }
-
-PARTY_TYPE_KEYWORDS = {
-    "술파티": ["술파티", "술 파티", "술 마시는 파티"],
-    "포틀럭": ["포틀럭", "포트럭"],
-    "디너_파티": ["디너파티", "디너 파티", "저녁 파티", "밥 파티"],
-    "클럽_파티": ["클럽파티", "클럽 파티"],
-    "기타": ["티타임", "차 마시는 모임", "불멍", "기타 파티"],
-}
-
-HAS_PARTY_KEYWORDS = ["파티 있는", "파티 있는 곳", "파티 게하", "파티 가능한 곳", "파티하는 곳", "게하 파티"]
-NO_PARTY_KEYWORDS = ["파티 없는", "파티 안 하는", "파티x", "파티 x", "파티 싫은", "파티 없는 곳", "조용히 쉬는 곳"]
-EXTERNAL_GUEST_KEYWORDS = [
-    "외부인 가능",
-    "숙박 안 해도 파티 가능",
-    "파티만 참여 가능",
-    "외부인 파티 가능",
-    "숙박 없이 파티",
-]
 
 
 def extract_structured_conditions(query: str) -> dict[str, Any]:
-    """사용자 질문에서 명확한 정형 조건만 추출합니다."""
-    normalized_query = _normalize_text(query)
-    conditions: dict[str, Any] = {}
-
-    # region -> guesthouse["region"] + location.*Address 보완 판정
-    region = _find_by_keywords(normalized_query, REGION_KEYWORDS)
-    if region:
-        conditions["region"] = region
-
-    # roomType -> rooms[].type
-    room_type = _find_by_keywords(normalized_query, ROOM_TYPE_KEYWORDS)
-    if room_type:
-        conditions["roomType"] = room_type
-
-    # headCount -> rooms[].headCount
-    head_count = _extract_head_count(normalized_query)
-    if head_count is not None:
-        conditions["headCount"] = head_count
-
-    # maxPricePerNight -> rooms[].pricePerNight, 파티 가격 표현과 분리
-    max_price = _extract_room_max_price(normalized_query)
-    if max_price is not None:
-        conditions["maxPricePerNight"] = max_price
-
-    # hasParties -> parties
-    if any(keyword in normalized_query for keyword in NO_PARTY_KEYWORDS):
-        conditions["hasParties"] = False
-    elif any(keyword in normalized_query for keyword in HAS_PARTY_KEYWORDS):
-        conditions["hasParties"] = True
-
-    # partyType -> parties[].type 또는 parties[].otherPartyType
-    party_type = _find_by_keywords(normalized_query, PARTY_TYPE_KEYWORDS)
-    if party_type:
-        conditions["partyType"] = party_type
-
-    # isExternalGuestAllowed -> parties[].isExternalGuestAllowed
-    if any(keyword in normalized_query for keyword in EXTERNAL_GUEST_KEYWORDS):
-        conditions["isExternalGuestAllowed"] = True
-
-    # partyGuestFee -> parties[].guestFee
-    party_guest_fee = _extract_party_guest_fee(normalized_query)
-    if party_guest_fee is not None:
-        conditions["partyGuestFee"] = party_guest_fee
-
-    # partyExternalGuestFee -> parties[].externalGuestFee
-    party_external_guest_fee = _extract_party_external_guest_fee(normalized_query)
-    if party_external_guest_fee is not None:
-        conditions["partyExternalGuestFee"] = party_external_guest_fee
-
-    print(f"[structured_filter] extracted conditions: {conditions}")
-    return conditions
+    """Legacy placeholder. New retrieval code uses query_analyzer.py instead."""
+    if not isinstance(query, str) or not query.strip():
+        return {}
+    return {}
 
 
-def filter_guesthouses(guesthouses: list[dict], conditions: dict) -> list[dict]:
-    """정형 조건으로 게스트하우스를 1차 필터링합니다."""
-    strong_conditions = {key: value for key, value in conditions.items() if value not in (None, [], "")}
-
-    if not strong_conditions:
-        results = [_with_filter_fields(guesthouse) for guesthouse in guesthouses]
-        print(f"[structured_filter] filtered candidates: {len(results)} / {len(guesthouses)}")
-        return results
-
+def filter_guesthouses(guesthouses: list[dict], hard_conditions: dict) -> list[dict]:
+    """Filter original guesthouse JSON data with validated hardConditions."""
+    conditions = _normalize_hard_conditions(hard_conditions)
     filtered: list[dict] = []
 
     for guesthouse in guesthouses:
         notes: list[str] = []
 
-        if "region" in strong_conditions and not _matches_region(guesthouse, strong_conditions["region"]):
+        region = conditions["region"]
+        if region is not None and not _matches_region(guesthouse, region):
             continue
 
-        matched_rooms = _filter_rooms(guesthouse.get("rooms", []), strong_conditions, notes)
-        if _has_room_conditions(strong_conditions) and not matched_rooms:
+        required_amenities = set(conditions["amenities"])
+        if required_amenities:
+            guesthouse_amenities = set(_clean_list(guesthouse.get("amenities")))
+            if not required_amenities.issubset(guesthouse_amenities):
+                continue
+
+        required_moods = set(conditions["moods"])
+        if required_moods:
+            guesthouse_moods = set(_clean_list(guesthouse.get("moods")))
+            if not required_moods.issubset(guesthouse_moods):
+                continue
+
+        matched_rooms = _filter_rooms(guesthouse.get("rooms", []), conditions, notes)
+        if _has_room_conditions(conditions) and not matched_rooms:
             continue
 
-        parties = guesthouse.get("parties", [])
-        if strong_conditions.get("hasParties") is False:
-            if parties:
-                continue
-            matched_parties = []
-        else:
-            matched_parties = _filter_parties(parties, strong_conditions)
-            if _has_party_conditions(strong_conditions) and not matched_parties:
-                continue
+        parties = guesthouse.get("parties", []) or []
+        if not isinstance(parties, list):
+            parties = []
+
+        matched_parties = _filter_parties(parties, conditions)
+        if not _passes_party_conditions(parties, matched_parties, conditions):
+            continue
 
         result = copy.deepcopy(guesthouse)
-        result["matchedRooms"] = matched_rooms if _has_room_conditions(strong_conditions) else copy.deepcopy(guesthouse.get("rooms", []))
-        result["matchedParties"] = matched_parties if _has_party_conditions(strong_conditions) else copy.deepcopy(guesthouse.get("parties", []))
+        result["matchedRooms"] = (
+            matched_rooms
+            if _has_room_conditions(conditions)
+            else copy.deepcopy(guesthouse.get("rooms", []))
+        )
+        result["matchedParties"] = _select_matched_parties_for_result(parties, matched_parties, conditions)
         result["filterNotes"] = notes
         filtered.append(result)
 
-    print(f"[structured_filter] filtered candidates: {len(filtered)} / {len(guesthouses)}")
     return filtered
 
 
@@ -168,30 +114,48 @@ def normalize_party_type(value: Any) -> str:
     return "기타"
 
 
+def _normalize_hard_conditions(value: dict | None) -> dict:
+    value = value if isinstance(value, dict) else {}
+    party = value.get("party") if isinstance(value.get("party"), dict) else {}
+
+    return {
+        "region": value.get("region") if isinstance(value.get("region"), str) else None,
+        "maxPricePerNight": _optional_number(value.get("maxPricePerNight")),
+        "roomType": value.get("roomType") if isinstance(value.get("roomType"), str) else None,
+        "amenities": _clean_list(value.get("amenities")),
+        "moods": _clean_allowed_moods(value.get("moods")),
+        "hasParties": value.get("hasParties") if isinstance(value.get("hasParties"), bool) else None,
+        "party": {
+            "type": party.get("type") if isinstance(party.get("type"), str) else None,
+            "isExternalGuestAllowed": (
+                party.get("isExternalGuestAllowed")
+                if isinstance(party.get("isExternalGuestAllowed"), bool)
+                else None
+            ),
+            "maxGuestFee": _optional_number(party.get("maxGuestFee")),
+            "maxExternalGuestFee": _optional_number(party.get("maxExternalGuestFee")),
+        },
+    }
+
+
 def _filter_rooms(rooms: list[dict], conditions: dict, notes: list[str]) -> list[dict]:
     matched: list[dict] = []
 
-    for room in rooms:
-        if "roomType" in conditions and normalize_room_type(room.get("type")) != conditions["roomType"]:
+    for room in rooms or []:
+        if not isinstance(room, dict):
             continue
 
-        if "headCount" in conditions:
-            room_head_count = _get_room_head_count(room)
-            if room_head_count is None:
-                _append_note(notes, "객실 인원 정보 확인 필요")
-                continue
-            if room_head_count != conditions["headCount"]:
-                continue
+        room_type = conditions["roomType"]
+        if room_type is not None and normalize_room_type(room.get("type")) != room_type:
+            continue
 
-        if "maxPricePerNight" in conditions:
+        max_price = conditions["maxPricePerNight"]
+        if max_price is not None:
             price = room.get("pricePerNight")
-            if not isinstance(price, (int, float)):
+            if not isinstance(price, (int, float)) or isinstance(price, bool):
                 _append_note(notes, "객실 가격 정보 확인 필요")
                 continue
-            if not _is_room_price_comparable(room, conditions):
-                _append_note(notes, "일부 객실은 1인 기준/객실 기준이 불명확해 가격 필터에서 제외됨")
-                continue
-            if price > conditions["maxPricePerNight"]:
+            if price > max_price:
                 continue
 
         matched.append(copy.deepcopy(room))
@@ -203,130 +167,91 @@ def _filter_parties(parties: list[dict], conditions: dict) -> list[dict]:
     matched: list[dict] = []
 
     for party in parties:
-        if conditions.get("hasParties") is True:
-            pass
-
-        if "partyType" in conditions:
-            normalized_types = {
-                normalize_party_type(party.get("type")),
-                normalize_party_type(party.get("otherPartyType")),
-            }
-            if conditions["partyType"] not in normalized_types:
-                continue
-
-        if "isExternalGuestAllowed" in conditions and party.get("isExternalGuestAllowed") is not True:
+        if not isinstance(party, dict):
             continue
-
-        if "partyGuestFee" in conditions:
-            guest_fee = party.get("guestFee")
-            if guest_fee is None or guest_fee > conditions["partyGuestFee"]:
-                continue
-
-        if "partyExternalGuestFee" in conditions:
-            external_fee = party.get("externalGuestFee")
-            if external_fee is None or external_fee > conditions["partyExternalGuestFee"]:
-                continue
-
-        matched.append(copy.deepcopy(party))
+        if _party_matches(party, conditions):
+            matched.append(copy.deepcopy(party))
 
     return matched
 
 
-def _with_filter_fields(guesthouse: dict) -> dict:
-    result = copy.deepcopy(guesthouse)
-    result["matchedRooms"] = copy.deepcopy(guesthouse.get("rooms", []))
-    result["matchedParties"] = copy.deepcopy(guesthouse.get("parties", []))
-    result["filterNotes"] = []
-    return result
+def _party_matches(party: dict, conditions: dict) -> bool:
+    party_conditions = conditions["party"]
+
+    party_type = party_conditions["type"]
+    if party_type is not None:
+        normalized_types = {
+            normalize_party_type(party.get("type")),
+            normalize_party_type(party.get("otherPartyType")),
+        }
+        if party_type not in normalized_types:
+            return False
+
+    is_external_guest_allowed = party_conditions["isExternalGuestAllowed"]
+    if is_external_guest_allowed is not None and party.get("isExternalGuestAllowed") is not is_external_guest_allowed:
+        return False
+
+    max_guest_fee = party_conditions["maxGuestFee"]
+    if max_guest_fee is not None:
+        guest_fee = party.get("guestFee")
+        if not isinstance(guest_fee, (int, float)) or isinstance(guest_fee, bool):
+            return False
+        if guest_fee > max_guest_fee:
+            return False
+
+    max_external_guest_fee = party_conditions["maxExternalGuestFee"]
+    if max_external_guest_fee is not None:
+        if party.get("isExternalGuestAllowed") is not True:
+            return False
+        external_fee = party.get("externalGuestFee")
+        if not isinstance(external_fee, (int, float)) or isinstance(external_fee, bool):
+            return False
+        if external_fee > max_external_guest_fee:
+            return False
+
+    return True
 
 
-def _normalize_text(value: str) -> str:
-    return re.sub(r"\s+", " ", value.casefold()).strip()
+def _passes_party_conditions(parties: list[dict], matched_parties: list[dict], conditions: dict) -> bool:
+    has_parties = conditions["hasParties"]
+    has_detail_conditions = _has_party_detail_conditions(conditions)
+
+    if has_parties is False:
+        return not parties and not has_detail_conditions
+
+    if has_parties is True and not parties:
+        return False
+
+    if has_detail_conditions:
+        return bool(matched_parties)
+
+    return True
 
 
-def _find_by_keywords(query: str, mapping: dict[str, list[str]]) -> str | None:
-    for standard_value, keywords in mapping.items():
-        if any(_normalize_text(keyword) in query for keyword in keywords):
-            return standard_value
-    return None
+def _select_matched_parties_for_result(
+    parties: list[dict],
+    matched_parties: list[dict],
+    conditions: dict,
+) -> list[dict]:
+    if conditions["hasParties"] is False:
+        return []
+    if _has_party_detail_conditions(conditions):
+        return matched_parties
+    if conditions["hasParties"] is True:
+        return copy.deepcopy(parties)
+    return copy.deepcopy(parties)
 
 
-def _append_note(notes: list[str], note: str) -> None:
-    if note not in notes:
-        notes.append(note)
+def _has_room_conditions(conditions: dict) -> bool:
+    return conditions["roomType"] is not None or conditions["maxPricePerNight"] is not None
 
 
-def _extract_head_count(query: str) -> int | None:
-    if any(keyword in query for keyword in ["다인실", "도미토리"]):
-        exact_match = re.search(r"(\d+)\s*(?:인실|명)", query)
-        return int(exact_match.group(1)) if exact_match else None
-
-    if any(keyword in query for keyword in ["혼자 방", "개인실", "1인실"]):
-        return 1
-    if any(keyword in query for keyword in ["둘이", "2인실", "2명"]):
-        return 2
-
-    match = re.search(r"(\d+)\s*인실", query)
-    if match:
-        return int(match.group(1))
-
-    return None
-
-
-def _extract_room_max_price(query: str) -> int | None:
-    for match in re.finditer(r"(\d+)\s*만원대", query):
-        if not _near_party_expression(query, match.start(), match.end()):
-            return int(match.group(1)) * 10000 + 9999
-
-    for match in re.finditer(r"(\d+)\s*만원\s*이하", query):
-        if not _near_party_expression(query, match.start(), match.end()):
-            return int(match.group(1)) * 10000
-
-    for match in re.finditer(r"(\d[\d,]*)\s*원\s*이하", query):
-        if not _near_party_expression(query, match.start(), match.end()):
-            return int(match.group(1).replace(",", ""))
-
-    return None
-
-
-def _extract_party_guest_fee(query: str) -> int | None:
-    if "파티 무료" in query:
-        return 0
-
-    match = _search_non_external_party_fee(query, r"(?:파티비|파티 가격)\s*(\d+)\s*만원\s*이하")
-    if match:
-        return int(match.group(1)) * 10000
-
-    match = _search_non_external_party_fee(query, r"(?:파티비|파티 가격)\s*(\d[\d,]*)\s*원\s*이하")
-    if match:
-        return int(match.group(1).replace(",", ""))
-
-    return None
-
-
-def _search_non_external_party_fee(query: str, pattern: str) -> re.Match[str] | None:
-    for match in re.finditer(pattern, query):
-        before = query[max(0, match.start() - 8) : match.start()]
-        if "외부인" not in before:
-            return match
-    return None
-
-
-def _extract_party_external_guest_fee(query: str) -> int | None:
-    match = re.search(r"외부인\s*(?:파티비|참가비|파티 가격)\s*(\d+)\s*만원\s*이하", query)
-    if match:
-        return int(match.group(1)) * 10000
-
-    match = re.search(r"외부인\s*(?:파티비|참가비|파티 가격)\s*(\d[\d,]*)\s*원\s*이하", query)
-    if match:
-        return int(match.group(1).replace(",", ""))
-
-    return None
-
-
-def _near_party_expression(query: str, start: int, end: int) -> bool:
-    window = query[max(0, start - 8) : min(len(query), end + 4)]
-    return any(keyword in window for keyword in ["파티", "파티비", "참가비", "외부인"])
+def _has_party_detail_conditions(conditions: dict) -> bool:
+    party = conditions["party"]
+    return any(
+        party[key] is not None
+        for key in ["type", "isExternalGuestAllowed", "maxGuestFee", "maxExternalGuestFee"]
+    )
 
 
 def _matches_region(guesthouse: dict, expected_region: str) -> bool:
@@ -339,6 +264,8 @@ def _matches_region(guesthouse: dict, expected_region: str) -> bool:
 
 
 def _infer_region_from_location(location: dict) -> str | None:
+    if not isinstance(location, dict):
+        return None
     address_text = _normalize_text(
         " ".join(
             str(location.get(field, ""))
@@ -352,10 +279,12 @@ def _normalize_region(value: Any) -> str:
     text = _normalize_text(str(value or ""))
     if text in ["제주시", "제주"]:
         return "제주시"
-    if text in ["애월", "애월·협재"]:
+    if text in ["애월", "애월·협재", "애월_협재"]:
         return "애월"
     if text in ["서귀포", "서귀포시"]:
         return "서귀포시"
+    if text in ["중문"]:
+        return "중문"
     if text in ["성산·우도", "성산·구좌", "성산_구좌"]:
         return "성산_구좌"
     if text in ["우도", "우도·기타", "우도_기타", "기타"]:
@@ -364,31 +293,47 @@ def _normalize_region(value: Any) -> str:
     return inferred or "우도_기타"
 
 
-def _get_room_head_count(room: dict) -> int | None:
-    value = room.get("headCount")
-    if isinstance(value, int):
-        return value
-    if isinstance(value, str):
-        match = re.search(r"\d+", value)
-        if match:
-            return int(match.group())
+def _find_by_keywords(query: str, mapping: dict[str, list[str]]) -> str | None:
+    for standard_value, keywords in mapping.items():
+        if any(_normalize_text(keyword) in query for keyword in keywords):
+            return standard_value
     return None
 
 
-def _is_room_price_comparable(room: dict, conditions: dict) -> bool:
-    if "headCount" in conditions:
-        return True
-
-    room_text = _normalize_text(f"{room.get('name', '')} {room.get('type', '')}")
-    return "도미토리" in room_text
-
-
-def _has_room_conditions(conditions: dict) -> bool:
-    return any(key in conditions for key in ["roomType", "headCount", "maxPricePerNight"])
+def _optional_number(value: Any) -> int | float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return value
+    return None
 
 
-def _has_party_conditions(conditions: dict) -> bool:
-    return any(
-        key in conditions
-        for key in ["hasParties", "partyType", "isExternalGuestAllowed", "partyGuestFee", "partyExternalGuestFee"]
-    )
+def _clean_list(value: Any) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    cleaned: list[str] = []
+    for item in value:
+        if not isinstance(item, str):
+            continue
+        text = item.strip()
+        if text and text not in cleaned:
+            cleaned.append(text)
+    return cleaned
+
+
+def _clean_allowed_moods(value: Any) -> list[str]:
+    moods: list[str] = []
+    for mood in _clean_list(value):
+        normalized_mood = mood.replace("*", "_")
+        if normalized_mood in ALLOWED_HARD_MOODS and normalized_mood not in moods:
+            moods.append(normalized_mood)
+    return moods
+
+
+def _append_note(notes: list[str], note: str) -> None:
+    if note not in notes:
+        notes.append(note)
+
+
+def _normalize_text(value: str) -> str:
+    return re.sub(r"\s+", " ", value.casefold()).strip()
