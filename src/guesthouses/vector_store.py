@@ -42,7 +42,8 @@ def build_vector_store(
 
 def search_guesthouses(
     query: str,
-    top_k: int = 3,
+    top_k: int = 5,
+    candidate_ids: set[int] | list[int] | None = None,
     persist_directory: str = DEFAULT_PERSIST_DIRECTORY,
 ) -> list[dict]:
     """Search semantically similar guesthouse documents from local Chroma."""
@@ -51,14 +52,32 @@ def search_guesthouses(
     if top_k <= 0:
         raise ValueError("top_k must be greater than 0")
 
+    normalized_candidate_ids = _normalize_candidate_ids(candidate_ids)
+    if normalized_candidate_ids == []:
+        return []
+
     collection = _get_collection(persist_directory, reset=False)
     query_embedding = _embed_texts([query])[0]
-
-    result = collection.query(
-        query_embeddings=[query_embedding],
-        n_results=top_k,
-        include=["documents", "metadatas", "distances"],
+    n_results = (
+        min(top_k, len(normalized_candidate_ids))
+        if normalized_candidate_ids is not None
+        else top_k
     )
+    where = (
+        {"guestHouseId": {"$in": normalized_candidate_ids}}
+        if normalized_candidate_ids is not None
+        else None
+    )
+
+    query_arguments = {
+        "query_embeddings": [query_embedding],
+        "n_results": n_results,
+        "include": ["documents", "metadatas", "distances"],
+    }
+    if where is not None:
+        query_arguments["where"] = where
+
+    result = collection.query(**query_arguments)
 
     return _format_search_results(result)
 
@@ -147,6 +166,20 @@ def _embed_texts(texts: list[str]) -> list[list[float]]:
         embedding.tolist() if hasattr(embedding, "tolist") else list(embedding)
         for embedding in dense_embeddings
     ]
+
+
+def _normalize_candidate_ids(candidate_ids: set[int] | list[int] | None) -> list[int] | None:
+    if candidate_ids is None:
+        return None
+
+    normalized: list[int] = []
+    for candidate_id in candidate_ids:
+        if isinstance(candidate_id, bool):
+            continue
+        if isinstance(candidate_id, int) and candidate_id not in normalized:
+            normalized.append(candidate_id)
+
+    return normalized
 
 
 def _validate_documents(documents: list[dict]) -> None:
