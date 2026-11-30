@@ -19,7 +19,7 @@ def build_vector_store(
     _validate_documents(documents)
 
     collection = _get_collection(persist_directory, reset=reset)
-    texts = [document["content"] for document in documents]
+    texts = [document.get("semanticContent", document["content"]) for document in documents]
     embeddings = _embed_texts(texts)
 
     ids = [f"guesthouse-{document['guestHouseId']}" for document in documents]
@@ -49,8 +49,8 @@ def upsert_guesthouse_document(
     collection = _get_collection(persist_directory, reset=False)
     collection.upsert(
         ids=[f"guesthouse-{document['guestHouseId']}"],
-        documents=[document["content"]],
-        embeddings=_embed_texts([document["content"]]),
+        documents=[document.get("semanticContent", document["content"])],
+        embeddings=_embed_texts([document.get("semanticContent", document["content"]) ]),
         metadatas=[{
             "guestHouseId": document["guestHouseId"],
             "guestHouseName": document["guestHouseName"],
@@ -83,13 +83,13 @@ def synchronize_guesthouse_documents(
     indexed = collection.get(include=["documents"])
     indexed_documents = dict(zip(indexed.get("ids", []), indexed.get("documents", [])))
     expected_documents = {
-        f"guesthouse-{document['guestHouseId']}": document["content"]
+        f"guesthouse-{document['guestHouseId']}": document.get("semanticContent", document["content"])
         for document in documents
     }
     changed = [
         document
         for document in documents
-        if indexed_documents.get(f"guesthouse-{document['guestHouseId']}") != document["content"]
+        if indexed_documents.get(f"guesthouse-{document['guestHouseId']}") != document.get("semanticContent", document["content"])
     ]
     stale_ids = sorted(set(indexed_documents) - set(expected_documents))
     if changed:

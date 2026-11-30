@@ -8,6 +8,7 @@ from src.guesthouses.data_loader import load_guesthouse_from_backend, load_guest
 from src.guesthouses.document_builder import build_guesthouse_document, build_guesthouse_documents
 from src.guesthouses.structured_filter import extract_structured_conditions, filter_guesthouses
 from src.guesthouses.vector_store import search_guesthouses
+from src.guesthouses.query_analyzer import analyze_recommendation_query
 
 
 DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite"
@@ -66,14 +67,19 @@ def answer_guesthouse_chat(
         return _generate_gemini_answer(prompt), fresh_result
 
     current_guesthouses = load_guesthouses_from_backend()
-    conditions = extract_structured_conditions(query)
+    analysis = analyze_recommendation_query(query)
+    conditions = analysis["hardConditions"]
+    # Preserve explicit review constraints supported by the live DB integration.
+    legacy = extract_structured_conditions(query)
+    if "minAverageRating" in legacy:
+        conditions = {**conditions, "minAverageRating": legacy["minAverageRating"]}
     filtered_guesthouses = filter_guesthouses(current_guesthouses, conditions)
     if not filtered_guesthouses:
         return _guesthouse_no_result_message(conditions), previous_result
 
     candidate_ids = [int(item["guestHouseId"]) for item in filtered_guesthouses]
     results = search_guesthouses(
-        query,
+        analysis["semanticQuery"] or query,
         top_k=min(5, len(candidate_ids)),
         persist_directory=persist_directory,
         candidate_ids=candidate_ids,

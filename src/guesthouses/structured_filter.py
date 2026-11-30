@@ -150,6 +150,13 @@ def extract_structured_conditions(query: str) -> dict[str, Any]:
 
 def filter_guesthouses(guesthouses: list[dict], conditions: dict) -> list[dict]:
     """정형 조건으로 게스트하우스를 1차 필터링합니다."""
+    conditions = dict(conditions)
+    party = conditions.pop("party", None)
+    if isinstance(party, dict):
+        for source, target in {"type": "partyType", "isExternalGuestAllowed": "isExternalGuestAllowed",
+                               "maxGuestFee": "partyGuestFee", "maxExternalGuestFee": "partyExternalGuestFee"}.items():
+            if party.get(source) is not None:
+                conditions[target] = party[source]
     strong_conditions = {key: value for key, value in conditions.items() if value not in (None, [], "")}
 
     if not strong_conditions:
@@ -472,9 +479,15 @@ def _has_party_conditions(conditions: dict) -> bool:
 def _contains_all_values(actual_values: Any, expected_values: list[str], allow_partial: bool = False) -> bool:
     if not isinstance(actual_values, (list, set, tuple)):
         return False
-    normalized_actual = [_normalize_text(str(value)).replace("_", " ") for value in actual_values]
+    def normalize(value: str) -> str:
+        normalized = _normalize_text(value).replace("_", " ")
+        aliases = {"무료 wi-fi": "와이파이", "무료 wifi": "와이파이", "무료 와이파이": "와이파이",
+                   "주차": "주차장", "조식": "조식제공", "바비큐": "바비큐장", "파티 x": "파티x"}
+        return aliases.get(normalized, normalized)
+
+    normalized_actual = [normalize(str(value)) for value in actual_values]
     for expected in expected_values:
-        normalized_expected = _normalize_text(expected).replace("_", " ")
+        normalized_expected = normalize(expected)
         if allow_partial:
             if not any(
                 normalized_expected in actual or actual in normalized_expected

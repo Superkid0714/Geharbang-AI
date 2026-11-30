@@ -16,16 +16,16 @@
             {
                 "type": "디너_파티",
                 "otherPartyType": null,
-                "startTime": "20:00",
-                "endTime": "24:00",
+                "startTime": "19:30",
+                "endTime": "23:30",
                 "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
                 "place": "메르블루 게스트하우스",
                 "moods": ["술", "음식", "불멍"],
-                "isExternalGuestAllowed": false,
-                "guestFee": 0,
-                "externalGuestFee": null,
+                "isExternalGuestAllowed": true,
+                "guestFee": 35000,
+                "externalGuestFee": 40000,
                 "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
-                "information": "매일 진행되는 디너파티입니다. 최대 20명만 운영되며, 자세한 파티 시간과 이용 방법은 체크인 당일 안내 문자로 전달됩니다.\n\n메뉴는 매일 새롭게 준비되며, 활어회, 흑돼지 요리, 볶음요리, 과일, 해장라면 등 다양한 음식 중 당일 선정된 메뉴가 제공되며, 제주에서 공수한 신선한 재료를 사용합니다.\n\n불멍은 운영 상황이나 날씨에 따라 진행될 수 있습니다."
+                "information": "매일 진행되는 디너파티입니다. 최대 20명만 운영되며, 자세한 파티 시간, 이용 방법, 가격은 체크인 당일 안내 문자로 전달됩니다.\n\n메뉴는 매일 새롭게 준비되며, 활어회, 흑돼지 요리, 볶음요리, 과일, 해장라면 등 다양한 음식 중 당일 선정된 메뉴가 제공되며, 제주에서 공수한 신선한 재료를 사용합니다.\n\n불멍은 운영 상황이나 날씨에 따라 진행될 수 있습니다."
             }
         ],
         "rooms": [
@@ -86,7 +86,7 @@
         },
         "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
         "introduction": "동행in협재 게스트하우스는 제주시 한림읍 협재의 조용한 골목에 위치한 게스트하우스로, 혼자 온 여행자도 새로운 사람들과 자연스럽게 어울리며 제주의 감성을 편안하게 느낄 수 있는 공간입니다.\n\n제주나무로 만든 캡슐침대와 암막커튼을 설치해 아늑한 휴식을 제공하며, 각 침대에는 조광기와 개인 콘센트가 마련되어 있습니다. 전 객실에는 개별 화장실이 있고, 요청 시 이어플러그도 제공됩니다.\n\n남녀 객실을 분리해 운영하며, 객실을 제외한 공용 공간에는 CCTV가 24시간 작동합니다. 숙소 앞 공영주차장과 협재 해녀의 집 주차장, 협재포구 주차장 등 주변 주차장을 이용할 수 있습니다.",
-        "amenities": ["파티", "주차장", "와이파이", "CCTV", "개별_화장실", "이어플러그"],
+        "amenities": ["파티", "주차장", "와이파이", "CCTV", "개별_화장실"],
         "moods": ["조용한", "소규모파티"],
         "parties": [
             {
@@ -311,18 +311,18 @@
         "moods": ["소규모파티", "동물"],
         "parties": [
             {
-            "type": "포틀럭",
-            "otherPartyType": null,
-            "startTime": "19:30",
-            "endTime": "24:00",
-            "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
-            "place": "소담소담 게스트하우스 1층 홀",
-            "moods": ["대화", "친목"],
-            "isExternalGuestAllowed": false,
-            "guestFee": 5000,
-            "externalGuestFee": null,
-            "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
-            "information": "각자 나누어 먹을 음식을 준비해 함께 이야기하는 소규모 포틀럭 파티입니다. 참가비 5,000원을 입금한 뒤 음식을 준비해 오후 7시 30분까지 1층 홀로 내려오면 참여할 수 있습니다. 참가비는 냉난방비와 식기 관리 등의 운영비로 사용되며 일부는 정기적으로 유기견·유기묘 보호소에 기부됩니다."
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "19:30",
+                "endTime": "24:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "소담소담 게스트하우스 1층 홀",
+                "moods": ["대화", "친목"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 5000,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "각자 나누어 먹을 음식을 준비해 함께 이야기하는 소규모 포틀럭 파티입니다. 참가비 5,000원을 입금한 뒤 음식을 준비해 오후 7시 30분까지 1층 홀로 내려오면 참여할 수 있습니다. 참가비는 냉난방비와 식기 관리 등의 운영비로 사용되며 일부는 정기적으로 유기견·유기묘 보호소에 기부됩니다."
             }
         ],
         "rooms": [
@@ -352,5 +352,1295 @@
             "reservationUrl": "https://map.naver.com/p/entry/place/1572120385?placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607172318%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&c=15.00,0,0,0,dh"
         },
         "ownerMessage": "소담소담은 대형 파티 게스트하우스가 아닙니다. 좋은 사람들과 편안하게 이야기하며 따뜻한 인연과 추억을 만들어가시길 바랍니다."
+    },
+
+    {
+        "guestHouseId": 5,
+        "guestHouseName": "한담누리 게스트하우스",
+        "region": "애월",
+        "location": {
+            "lotNumberAddress": "제주 제주시 애월읍 애월리 2443-2",
+            "roadNameAddress": "제주 제주시 애월읍 일주서로 6158",
+            "coordinates": [126.312371, 33.459283]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "한담누리 게스트하우스는 애월 한담해안산책로 인근에 위치한 게스트하우스로, 바다와 일몰을 감상하며 산책하기 좋은 곳입니다. 개인실과 도미토리 등 다양한 객실을 운영하며, 새로운 사람들과 여행 정보를 나누고 편안하게 머물 수 있는 공간을 지향합니다.\n\n전 객실에는 화장실과 샤워실이 마련되어 있으며, 수건, 샴푸, 린스, 바디워시, 치약, 비누, 드라이기, 고데기 등의 비품을 제공합니다. 체크인 전에는 24시간 짐 보관이 가능하고, 별관 앞 무료 주차 공간도 이용할 수 있습니다.\n\n객실 내 흡연과 음식물 및 주류 반입은 제한되며, 예약된 투숙객 외 출입 시 퇴실 조치 또는 추가 비용이 발생할 수 있습니다.",
+        "amenities": ["파티", "주차장", "체험활동", "개별_화장실", "짐보관", "욕실용품", "침대방"],
+        "moods": ["대규모파티", "솔로"],
+        "parties": [
+            {
+                "type": "기타",
+                "otherPartyType": "1차파티",
+                "startTime": "20:00",
+                "endTime": "22:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "한담누리 게스트하우스 파티장",
+                "moods": ["술", "음식", "대화"],
+                "isExternalGuestAllowed": true,
+                "guestFee": 25000,
+                "externalGuestFee": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "오후 8시부터 10시까지 진행되는 1차 파티입니다. 싱싱한 회, 숙주볶음, 두부김치, 샐러드, 과자류가 제공되며 주류는 1인당 1병이 포함됩니다. 참가비는 남성 25,000원, 여성 20,000원입니다. 투숙객은 당일 오후 1시 이전 안내 문자를 통해 신청할 수 있으며, 파티만 참여하는 경우 문자 또는 인스타그램 DM으로 사전 신청해야 합니다. 만 39세 이하만 참여할 수 있습니다."
+            },
+
+            {
+                "type": "기타",
+                "otherPartyType": "2차파티",
+                "startTime": "22:00",
+                "endTime": "24:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "한담누리 게스트하우스 파티장",
+                "moods": ["술", "음식", "음악", "게임"],
+                "isExternalGuestAllowed": true,
+                "guestFee": 25000,
+                "externalGuestFee": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "오후 10시부터 자정까지 진행되는 2차 파티입니다. 떡볶이, 닭껍질튀김, 감자튀김, 제철과일이 제공되며 주류는 2인당 1병이 포함됩니다. 참가비는 남성 25,000원, 여성 20,000원입니다. 음악과 춤, 게임 및 이벤트를 함께 즐길 수 있으며 만 39세 이하만 참여할 수 있습니다. 1차와 2차를 함께 신청하면 총금액에서 5,000원이 할인됩니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "남성 도미토리 (파티필참)",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 22000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+
+            {
+                "name": "여성 도미토리 (파티필참)",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 9900,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 캡슐룸 도미토리 (파티필참)",
+                "type": "남성전용",
+                "headCount": 8,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 18000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1448-4440",
+            "instagramId": "handamnuri_jejudo",
+            "webSite": "https://blog.naver.com/handam_nuri",
+            "reservationUrl": "https://map.naver.com/p/entry/place/21290250?placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607191650%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "설렘과 즐거움이 함께하는 한담누리에서 새로운 인연을 만나보세요. 혼자 오셔도 자연스럽게 어울리며 즐거운 제주 추억을 만들 수 있도록 함께하겠습니다."
+    },
+
+    {
+        "guestHouseId": 6,
+        "guestHouseName": "히든스테이 게스트하우스",
+        "region": "성산_구좌",
+        "location": {
+            "lotNumberAddress": "제주 서귀포시 성산읍 성산리 183-1",
+            "roadNameAddress": "제주 서귀포시 성산읍 성산중앙로40번길 12 히든스테이",
+            "coordinates": [126.934403, 33.463035]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "히든스테이 게스트하우스는 성산일출봉에서 도보 약 1분 거리에 위치한 감성적인 숙소입니다. 2022년에 신축된 건물로, 전 객실에 개별 화장실과 샤워실이 마련되어 있어 편안하게 머무를 수 있습니다.\n\n무료 Wi-Fi와 간단한 무료 조식을 제공하며, 공용 휴게실과 마당, 테라스를 이용할 수 있습니다. 휴게실에는 냉장고, 싱크대, 정수기가 마련되어 있고 체크인 전과 체크아웃 후에도 짐을 보관할 수 있습니다. 세탁과 건조는 오후 9시 이전에 신청할 수 있으며 이용료는 5,000원입니다.\n\n성산항, 광치기해변, 섭지코지 등 제주 동쪽 관광지로 이동하기 좋은 위치입니다. 객실 내 취식과 흡연은 불가능하고, 식사는 공용 공간에서만 가능합니다. 공용 공간은 오후 4시부터 11시까지 이용할 수 있으며 전 구역은 금연으로 운영됩니다",
+        "amenities": ["파티", "조식제공", "주차장", "와이파이", "개별_화장실", "CCTV", "짐보관", "세탁시설"],
+        "moods": ["바닷가", "소규모파티"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "23:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "히든스테이 공용 휴게실 및 마당",
+                "moods": ["음식", "대화", "불멍"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "매일 저녁 진행되는 불멍과 포틀럭 프로그램입니다. 참여자는 함께 나누어 먹을 음식 약 1인분을 준비하면 자유롭게 참여할 수 있으며, 혼자 온 여행객도 다른 게스트들과 대화하고 여행 정보를 나눌 수 있습니다. 포틀럭은 오후 7시부터 진행되고 자세한 안내는 체크인 당일 문자로 전달됩니다. 불멍은 기상 상황에 따라 취소되거나 운영 방식이 변경될 수 있습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "1인실",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "16:00",
+                "checkOutTime": "10:00",
+                "pricePerNight": 60000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남자 도미토리",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "16:00",
+                "checkOutTime": "10:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 도미토리",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "16:00",
+                "checkOutTime": "10:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1385-3800",
+            "instagramId": "hiddenstay_seongsan",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/1646763081?placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607191723%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "성산일출봉 앞 히든스테이에서 따뜻한 불멍과 포틀럭을 즐기며 좋은 사람들과 오래 기억될 제주 여행의 추억을 만들어보세요."
+    },
+
+    {
+        "guestHouseId": 7,
+        "guestHouseName": "함덕엽집 게스트하우스",
+        "region": "제주시",
+        "location": {
+            "lotNumberAddress": "제주 제주시 조천읍 함덕리 271-5",
+            "roadNameAddress": "제주 제주시 조천읍 함덕29길 25-4 함덕엽집",
+            "coordinates": [126.674083, 33.542375]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "함덕엽집 게스트하우스는 서우봉 전망을 감상할 수 있고 함덕해수욕장까지 도보 약 3분 거리에 위치한 숙소입니다. 아늑하고 편안한 하루를 보낼 수 있도록 청결한 객실과 침구 관리에 신경 쓰고 있습니다.\n\n공용 거실과 주방을 자유롭게 이용할 수 있으며, 거실에는 냉장고, 정수기, 전자레인지가 마련되어 있습니다. 세탁기와 건조기는 사용할 수 없습니다.\n\n함덕의 시골 마을에 위치해 있어 벌레가 나올 수 있으므로 벌레에 예민한 이용객은 예약 전 확인이 필요합니다. 객실 내 취식과 전 구역 흡연은 금지되어 있으며, 흡연은 마당의 지정된 흡연 구역을 이용해야 합니다.\n\n숙소에는 반려견 탬탬이가 함께 생활하고 있으므로 무리하게 만지거나 음식을 주지 않도록 주의해야 합니다. 이용객은 20대와 30대만 받고 있습니다.",
+        "amenities": ["주차장", "와이파이", "공용주방", "짐보관"],
+        "moods": ["바닷가", "동물"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "24:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "함덕엽집 게스트하우스 공용 거실 및 마당",
+                "moods": ["음식", "대화", "불멍"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "게스트들이 저녁 7시부터 8시 사이에 공용 거실에 모여 각자 준비하거나 함께 주문한 음식을 나누어 먹으며 자유롭게 이야기하는 저녁모임입니다. 숙소에서 별도로 진행하거나 주최하는 파티가 아니라 게스트들이 자율적으로 만들어가는 자리이며, 별도의 참가비는 없습니다. 마당에서는 불멍을 함께 즐길 수 있습니다. 자정에는 1차 소등과 정리를 진행하지만 그날의 분위기에 따라 2차 모임으로 이어질 수 있습니다. 술은 소주 한병으로 제한되며 음주로 다른 이용객에게 피해를 줄 경우 즉시 퇴실 조치될 수 있습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "여자 도미토리",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남자 도미토리",
+                "type": "남성전용",
+                "headCount": 6,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "2인실",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 40000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1470-0543",
+            "instagramId": "yeobjib",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/1969386134?lng=126.6740586&lat=33.5423332&placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607191803%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&entry=plt&searchType=place&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "함덕해수욕장과 서우봉이 가까운 함덕엽집에서 여유로운 제주를 즐겨보세요. 다른 여행자들과 편안하게 이야기하며 따뜻하고 행복한 추억을 만들어가시길 바랍니다."
+    },
+
+    {
+        "guestHouseId": 8,
+        "guestHouseName": "서쪽밤 협재 게스트하우스",
+        "region": "애월",
+        "location": {
+            "lotNumberAddress": "제주 제주시 한림읍 협재리 2021-5",
+            "roadNameAddress": "제주 제주시 한림읍 협재2길 16 서쪽밤",
+            "coordinates": [126.241397, 33.392548]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "서쪽밤 협재 게스트하우스는 협재해수욕장에서 도보 약 3~5분 거리에 위치해 해수욕과 산책을 즐기기 좋은 숙소입니다. 남녀 객실을 분리해 운영하며, 각 객실에는 전용 화장실과 암막 커튼, 수납공간이 마련되어 있습니다.\n\n건물 내 주차 공간과 숙소 앞 공용주차구역을 이용할 수 있고, 체크인 전과 체크아웃 후에는 1층 라운지 옆에 짐을 보관할 수 있습니다. 협재 지역의 자전거와 서핑 체험 할인도 안내합니다.\n\n만 39세까지 이용할 수 있으며 최대 2박 3일까지 숙박 가능합니다. 그룹 방문은 최대 4인까지 가능하고, 3인 이상 방문 시 파티 참여가 필수입니다.",
+        "amenities": ["파티", "주차장", "와이파이", "바비큐장", "개별_화장실", "짐보관", "체험활동"],
+        "moods": ["바닷가", "소규모파티"],
+        "parties": [
+            {
+                "type": "디너_파티",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "22:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "서쪽밤 게스트하우스 공용 파티 공간",
+                "moods": ["술", "음식", "불멍"],
+                "isExternalGuestAllowed": true,
+                "guestFee": 28000,
+                "externalGuestFee": 28000,
+                "imageUrls": [
+                    "https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"
+                ],
+                "information": "오후 7시부터 10시까지 약 14~20명 내외로 진행되는 파티입니다. 직접 만든 수제 피자와 리조또, 감자튀김 등의 안주와 음료, 과일이 제공되며 파티 중 불멍도 함께 진행합니다. 숙박하지 않고 파티만 참여하는 것도 가능하며, 자세한 신청 방법과 이용 금액은 인스타그램 DM 또는 전화로 문의해야 합니다. 3인 이상 방문하는 숙박객은 파티 참여가 필수입니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "남성 도미토리 (화장실/샤워실)",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "16:30",
+                "checkOutTime": "12:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 도미토리 (화장실/샤워실)",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "16:30",
+                "checkOutTime": "12:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 다락 도미토리 (화장실)",
+                "type": "여성전용",
+                "headCount": 2,
+                "checkInTime": "16:30",
+                "checkOutTime": "12:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1354-0987",
+            "instagramId": "jeju_west_night",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/1553097964?placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607210213%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse%26type%3DphotoView%26reviewTheme%3Dprice&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "협재 바다와 가까운 서쪽밤에서 편안한 휴식과 즐거운 파티, 낭만적인 불멍을 함께 즐기며 특별한 제주 추억을 만들어보세요."
+    },
+
+    {
+        "guestHouseId": 9,
+        "guestHouseName": "비지터 게스트하우스",
+        "region": "제주시",
+        "location": {
+            "lotNumberAddress": "제주 제주시 이도일동 1349-24",
+            "roadNameAddress": "제주 제주시 오현길 85 2층 비지터 게스트하우스",
+            "coordinates": [126.525147, 33.512358]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "비지터 게스트하우스는 제주공항에서 버스로 약 20분 거리에 위치해 제주 여행의 시작과 마지막에 이용하기 좋은 숙소입니다. 동문시장과 탑동해안, 칠성통, 산지천, 관덕정 등이 가까워 제주시 중심 여행을 즐기기 편리합니다.\n\n1인실, 2인실, 도미토리, 패밀리룸 등 다양한 객실을 운영하며 최대 40인까지 단체 예약이 가능합니다. 1인실을 제외한 객실에는 전용 화장실이 있고, 도미토리 침대에는 개인 커튼, 전등, 콘센트가 마련되어 있습니다.\n\n무료 조식과 어메니티를 제공하며, 카드키 출입과 24시간 CCTV로 보안을 관리합니다. 대형 락커, 유료 세탁·건조, 간이매점, 보드게임, 도서를 이용할 수 있고 다이닝룸에서는 취사와 배달·포장 음식 이용이 가능합니다.\n\n밤 11시 이후에는 조용히 이용해야 하며, 40세 이상은 도미토리 이용이 제한됩니다.",
+        "amenities": ["와이파이", "조식제공", "주차장", "개별_화장실", "CCTV", "세탁시설", "짐보관", "단체이용"],
+        "moods": ["조용한", "소규모파티"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "20:00",
+                "endTime": "22:30",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "비지터 게스트하우스 다이닝룸",
+                "moods": ["음식", "대화", "술"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "오후 8시부터 10시 30분까지 진행되는 조용한 분위기의 포틀럭 파티입니다. 참여자는 간단한 간식과 주류를 각자 준비해 함께 나누며 여행 이야기를 할 수 있습니다. 시끄러운 대규모 파티보다 혼자 여행하는 이용객들이 편안하게 대화를 나누는 자리를 지향하며, 참여자들의 분위기에 따라 파티 이후 2차 모임이나 여행 동행으로 이어질 수 있습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "여성 도미토리 (조식/전용 화장실)",
+                "type": "여성전용",
+                "headCount": 6,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 도미토리 (조식/전용 화장실)",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 28000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 도미토리 (조식/전용 화장실)",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 28000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "아늑한 1인실 (조식)",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 35000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "더블형 1인실 (조식/전용 화장실)",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 55000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1314-4417",
+            "instagramId": "jeju_visitorhouse_traveler",
+            "webSite": "https://blog.naver.com/jejudovisitor",
+            "reservationUrl": "https://map.naver.com/p/entry/place/1017382020?lng=126.5251321&lat=33.5123762&placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607210231%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&entry=plt&searchType=place&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "제주 여행의 시작과 마지막을 비지터와 함께해보세요. 편안한 휴식과 따뜻한 여행 이야기가 이어지는 여행자들의 놀이터에서 기다리겠습니다."
+    },
+
+    {
+        "guestHouseId": 10,
+        "guestHouseName": "소수인 게스트하우스",
+        "region": "성산_구좌",
+        "location": {
+            "lotNumberAddress": "제주 서귀포시 성산읍 성산리 264",
+            "roadNameAddress": "제주 서귀포시 성산읍 한도로242번길 8 소수인 게스트하우스 성산점",
+            "coordinates": [126.932845, 33.466042]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "소수인 게스트하우스는 제주 시골 마을의 따뜻한 분위기를 느낄 수 있는 가족 같은 소규모 게스트하우스입니다. 성산일출봉과 우도항은 차량으로 약 5분, 섭지코지는 약 10분 거리에 있어 제주 동쪽 여행을 즐기기 좋습니다.\n\n수건, 샴푸, 린스, 바디워시, 치약, 드라이기, 와이파이와 개별 캐비닛을 제공하며, 체크인 전 짐 보관과 성산환승정류장 무료 픽업 서비스를 이용할 수 있습니다.\n\n아침에는 함께 달리는 소수러닝을 진행하며, 촌캉스와 우도 투어 프로그램도 운영합니다. 투어 일정과 비용은 별도로 공지됩니다.\n\n숙소에는 강아지 산이가 함께 생활하고 있고, 시골 마을 특성상 벌레가 나올 수 있습니다. 이용 가능 연령은 20대와 30대이며 만 39세는 이용할 수 없습니다. 객실 내 취식과 흡연은 금지되며 음식은 1층 공용공간에서 이용할 수 있습니다.",
+        "amenities": ["파티", "픽업", "주차장", "와이파이", "CCTV", "짐보관"],
+        "moods": ["소규모파티", "동물"],
+        "parties": [
+            {
+                "type": "디너_파티",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "22:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "소수인 게스트하우스 1층 공용공간",
+                "moods": ["술", "음식", "대화"],
+                "isExternalGuestAllowed": true,
+                "guestFee": 35000,
+                "externalGuestFee": 40000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "오후 7시부터 10시까지 진행되는 바비큐 디너파티입니다. 바비큐 요리와 기본 주류가 제공되며, 숙박객 참가비는 35,000원, 비숙박객 참가비는 40,000원입니다. 금요일·토요일·일요일 예약자는 파티 필수 참여 대상이며, 불참 시 파티비의 50%가 부과될 수 있습니다. 파티 신청 및 입금은 당일 오후 4시 이전까지 완료해야 합니다."
+            },
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "22:00",
+                "weeklyDays": [],
+                "place": "소수인 게스트하우스 1층 공용공간",
+                "moods": ["음식", "대화"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "디너파티가 진행되지 않는 날 운영되는 자율 포틀럭 모임입니다. 참여자는 함께 나누어 먹을 음식과 음료 또는 주류를 준비하면 되고 배달 음식도 이용할 수 있습니다. 별도의 참가비는 없으며 정해진 좌석 없이 자유롭게 참여할 수 있습니다. 조용히 식사만 하고 자리를 정리해도 괜찮습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "여성 3인실",
+                "type": "여성전용",
+                "headCount": 3,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 31000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 2인실",
+                "type": "여성전용",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 36000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 2인실",
+                "type": "남성전용",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 36000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 4인실",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 28000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1355-1118",
+            "instagramId": "jeju_few_people",
+            "webSite": "https://blog.naver.com/kop9402",
+            "reservationUrl": "https://map.naver.com/p/entry/place/1830550501?placePath=%2Froom%3FbookingRedirectUrl%3Dhttps%3A%2F%2Fm.booking.naver.com%2Fbooking%2F3%2Fbizes%2F1222913%2Fitems%2F6156913%26area%3Dbmp%26endDateTime%3D2026-07-29T11%3A00%3A00%2B09%3A00%26lang%3Dko%26map-search%3D1%26service-target%3Dmap-pc%26startDateTime%3D2026-07-27T17%3A00%3A00%2B09%3A00%26tab%3Dbook%26theme%3Dplace%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607210255%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&c=15.00,0,0,0,dh&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnksQpzW50CHqGvNP8W1HeWYUEF7ESF-7WtjTYSbcACa5Q9zvt_6QPFg0ZYjo_aem_ThMYGekl54psIACWKUZFAQ"
+        },
+        "ownerMessage": "제주 시골 마을의 따뜻한 분위기 속에서 좋은 사람들과 이야기하고 편안한 추억을 만들어가세요. 강아지 산이와 함께 기다리고 있겠습니다."
+    },
+
+    {
+        "guestHouseId": 11,
+        "guestHouseName": "인기척 게스트하우스",
+        "region": "애월",
+        "location": {
+            "lotNumberAddress": "제주 제주시 애월읍 애월리 1817-1",
+            "roadNameAddress": "제주 제주시 애월읍 애월로9길 56 사랑 의리 자유 벽화가 있는 파란지붕",
+            "coordinates": [126.318928, 33.466468]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "인기척 게스트하우스는 애월항 앞의 구옥을 리모델링한 작은 게스트하우스로, 게스트들이 내 집처럼 편안하게 머물 수 있는 공간을 지향합니다. 사랑, 의리, 자유 벽화가 그려진 파란 지붕 건물에서 애월의 바닷가 분위기를 느낄 수 있습니다.\n\n무료 와이파이와 주차 공간을 이용할 수 있으며, 숙소에는 강아지 끼룩이가 함께 생활하고 있습니다. 별도의 소등시간은 없지만 먼저 잠든 게스트가 있을 경우 조용히 이용해야 합니다.\n\n체크인은 2시, 체크아웃은 오전 11시이며, 늦은 시간 외출 후 돌아오는 경우 다른 이용객의 수면을 방해하지 않도록 조용히 입실해야 합니다",
+        "amenities": ["파티", "주차장", "와이파이"],
+        "moods": ["감성_느좋", "동물"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "18:00",
+                "endTime": "23:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "인기척 게스트하우스 거실",
+                "moods": ["음식", "술", "대화"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "게스트들이 오후 6시부터 7시 사이에 먹고 싶은 음식과 술을 직접 준비해 거실에 모이는 포틀럭 모임입니다. 숙소에 버너와 고기 불판이 준비되어 있어 고기를 가져오면 구워 먹을 수 있습니다. 1차 포틀럭은 오후 11시까지 진행하며, 주무시는 게스트가 없으면 거실에서 계속 이어질 수 있습니다. 먼저 잠든 게스트가 있을 경우에는 외부에서 모임을 이어갈 수 있으며, 숙소로 돌아올 때는 조용히 입실해야 합니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "여성 4인실",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "14:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 4인실",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "14:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "개인방",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "14:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 60000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1328-9971",
+            "instagramId": "ingichuck",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/2056729325?lng=126.319023&lat=33.4664723&placePath=%2Froom%3FadditionalHeight%3D76%26businessCategory%3Dguesthouse%26fromPanelNum%3D1%26locale%3Dko%26svcName%3Dmap_pcv5%26timestamp%3D202607210329&entry=plt&searchType=place&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "게스트들이 내 집처럼 편안하게 머물 수 있는 공간을 준비했습니다. 인기척에서 느좋한 사장님과 함께 느좋한 제주 여행을 즐겨보세요."
+    },
+
+    {
+        "guestHouseId": 12,
+        "guestHouseName": "백번길 게스트하우스",
+        "region": "중문",
+        "location": {
+            "lotNumberAddress": "제주 서귀포시 안덕면 동광리 1596",
+            "roadNameAddress": "제주 서귀포시 안덕면 동광로100번길 24 백번길게스트하우스",
+            "coordinates": [126.338962, 33.303879]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "백번길 게스트하우스는 제주 시골 마을에 위치한 작은 숙소로, 부부 호스트와 반려견 우동·우유가 함께 운영하고 있습니다. 잔잔하고 편안한 쉼을 지향하며, 하루 동안의 경험을 나누며 여행을 마무리할 수 있는 공간입니다.\n\n수건, 샴푸, 린스, 바디워시, 드라이기 등의 비품을 제공하며, 음식과 음료는 객실이 아닌 공용공간과 주방에서만 이용할 수 있습니다.\n\n체크인은 오후 5시, 체크아웃은 오전 11시이며 공용공간은 오후 11시에 소등됩니다. 숙소 옆 공용주차장을 이용할 수 있고, 자리가 없을 경우 집 앞 담벼락을 따라 일부 차량을 주차할 수 있습니다. 숙소 전 구역은 금연으로 운영됩니다.\n\n강아지 우동과 우유가 함께 생활하고 있으므로 강아지를 무서워하거나 털 알레르기가 있는 경우 예약 전 숙박 여부를 확인해야 합니다",
+        "amenities": ["파티", "주차장", "와이파이"],
+        "moods": ["조용한", "동물"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "21:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "백번길 게스트하우스 공용공간",
+                "moods": ["음식", "대화"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "오후 7시부터 9시까지 진행되는 자율 포틀럭 모임입니다. 게스트들이 각자 먹을 음식과 음료를 포장하거나 배달시켜 함께 나누며, 파티 참석은 자유입니다. 서로 비슷한 금액대의 음식을 준비해 부담 없이 즐길 수 있습니다."
+            },
+            {
+                "type": "기타",
+                "otherPartyType": "저녁파티",
+                "startTime": "21:00",
+                "endTime": "23:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "백번길 게스트하우스 공용공간",
+                "moods": ["대화", "게임", "노래", "불멍"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "오후 9시부터 11시까지 불멍, 보드게임, 노래, 대화를 자유롭게 즐기는 저녁파티입니다. 불멍은 안전상의 이유로 오후 10시부터 11시까지 진행하며, 불멍 중에는 보드게임을 진행하지 않습니다. 과도하게 술을 마신 이용객은 불멍 참여가 제한될 수 있고, 다른 게스트에게 피해를 주는 행동을 할 경우 즉시 퇴실 조치될 수 있습니다. 오후 11시에는 공용공간을 소등합니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "여자 4인방",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남자 4인방",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "개인방",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 50000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1439-3979",
+            "instagramId": "100beon_giljeju",
+            "webSite": null,
+            "reservationUrl": "https://m.place.naver.com/accommodation/1921712693/room?businessCategory=guesthouse&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnAalZiDsuETXxqThXdE8klkMOGbCAObuO5A5VznK-gNVWZC3Ria-dMa6JTC0_aem_d_aRW9BtZyfAUn9nle_A8A"
+        },
+        "ownerMessage": "즐겁게 제주를 눈에 담고, 백번길에서 당일 만난 게스트들과 소소한 경험을 나누며 따뜻한 하루를 마무리해보세요."
+    },
+
+    {
+        "guestHouseId": 13,
+        "guestHouseName": "아꼬아 게스트하우스",
+        "region": "애월",
+        "location": {
+            "lotNumberAddress": "제주 제주시 한림읍 협재리 1767",
+            "roadNameAddress": "제주 제주시 한림읍 협재4길 7-6",
+            "coordinates": [126.242080, 33.393910]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "아꼬아 게스트하우스는 협재해수욕장에서 도보 약 3분 거리에 위치한 소규모 숙소입니다. 1인실, 2인실, 4인실을 운영하며 새 침대와 깨끗한 침구를 갖추고 있습니다.\n\n남녀 숙박 공간은 층별로 분리되어 있으며, 각 층에 넓은 화장실이 마련되어 있습니다. 수건, 샴푸, 린스, 바디워시, 폼클렌징, 치약, 드라이기 등의 비품과 체크인 전 짐 보관, 무료 주차를 제공합니다.\n\n체크인은 오후 4시부터 셀프로 진행되며 체크아웃은 오전 11시입니다. 과도한 음주와 다른 객실 출입은 금지되고, 자정 이후에는 정숙 및 전체 소등 규칙을 지켜야 합니다.",
+        "amenities": ["파티", "주차장", "와이파이", "바비큐장", "짐보관", "복층"],
+        "moods": ["바닷가", "소규모파티"],
+        "parties": [
+            {
+                "type": "디너_파티",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "23:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "아꼬아 게스트하우스 공용 파티 공간",
+                "moods": ["술", "음식", "대화"],
+                "isExternalGuestAllowed": true,
+                "guestFee": 30000,
+                "externalGuestFee": 35000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "모든 객실 예약자가 참여하는 소규모 디너파티입니다. 한라산 16도, 카스 생맥주, 위스키 하이볼, 피치트리 칵테일을 파티 시간 동안 무제한으로 제공하며, 음식은 당일 참여 인원과 연령대를 고려해 매일 다르게 준비합니다. 혼자 방문하거나 낯을 가리는 게스트도 소외되지 않도록 소규모로 진행합니다. 당일 인원에 맞춰 음식을 준비하므로 당일 파티 참여를 취소하면 객실 이용도 불가능합니다. 늦거나 참석이 어려운 경우 파티 전에 전화로 문의해야 하며, 월별 이벤트 파티는 날씨와 운영 상황에 따라 변경될 수 있습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "더블싱글 도미토리 여성 2인룸",
+                "type": "여성전용",
+                "headCount": 2,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 28000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "더블싱글 도미토리 남성 2인룸",
+                "type": "남성전용",
+                "headCount": 2,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 28000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "더블싱글 도미토리 남성 4인룸",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 28000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "개인룸 (객실 내 화장실)",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 58000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+
+        ],
+        "contact": {
+            "phoneNumber": "0507-1488-1236",
+            "instagramId": "accoa_guesthouse",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/1055225203?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnHDquUaelWUeMQTA2IQ_m7IDlyFG6dTeOPwnMVHsjkbzgz79LOFcMAh072Dg_aem_a7kUQ-ojqXvzFXx1Qv9-xA&placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607212011%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "당신 주변 사람이 좋은 이유는 당신이 좋은 사람이기 때문입니다. 아꼬아에서 소소한 여행과 일상을 나누며 사랑스러운 제주 추억을 만들어보세요."
+    },
+    {
+        "guestHouseId": 14,
+        "guestHouseName": "단밤 게스트하우스",
+        "region": "애월",
+        "location": {
+            "lotNumberAddress": "제주 제주시 한림읍 협재리 1893",
+            "roadNameAddress": "제주 제주시 한림읍 한림로 381-3 단밤 게스트 하우스",
+            "coordinates": [126.243341, 33.396679]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "단밤 게스트하우스는 협재해수욕장에서 도보 약 2분 거리에 위치한 신축 게스트하우스입니다. 주변에 맛집과 편의시설이 있어 협재 지역을 여행하기 편리합니다.\n\n남녀 객실은 층별로 분리되어 있으며, 공용공간과 객실을 깨끗하게 관리하고 있습니다. 숙소 내부에는 사각지대 없이 CCTV가 설치되어 있으며, 고데기, 드라이기, 전신거울, 빗, 면봉, 가글 등 숙박에 필요한 생활용품을 제공합니다.\n\n체크인 전 짐 보관이 가능하며, 무료 주차 공간을 제공하고, 게스트 간 원활한 소통을 위해 20대와 30대만 이용할 수 있습니다",
+        "amenities": ["파티", "주차장", "와이파이", "CCTV", "짐보관", "신축"],
+        "moods": ["바닷가", "감성_느좋"],
+        "parties": [
+            {
+                "type": "디너_파티",
+                "otherPartyType": null,
+                "startTime": null,
+                "endTime": null,
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "단밤 게스트하우스 공용공간",
+                "moods": ["대화", "친목"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 35000,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "매일 저녁 약 20명 내외로 진행되는 소규모 소통형 파티입니다. 여행자들이 편안하게 대화하며 자연스럽게 어울릴 수 있는 감성적인 분위기를 지향합니다. 파티관련 안내 문자는 숙박 당일 낮에 발송합니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "여 4인 도미토리 (파티필참/오션뷰/캡슐침대)",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "16:30",
+                "checkOutTime": "11:00",
+                "pricePerNight": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여 4인 도미토리 (오션뷰/캡슐침대)",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "16:30",
+                "checkOutTime": "11:00",
+                "pricePerNight": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남 4인 도미토리 (파티필참/캡슐침대)",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "16:30",
+                "checkOutTime": "11:00",
+                "pricePerNight": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남 4인 도미토리 (캡슐침대)",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "16:30",
+                "checkOutTime": "11:00",
+                "pricePerNight": 28000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1408-3226",
+            "instagramId": "danbam.gh",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/2089109250?c=15.00,0,0,0,dh&placePath=%2Froom%3FadditionalHeight%3D76%26businessCategory%3Dguesthouse%26fromPanelNum%3D1%26locale%3Dko%26svcName%3Dmap_pcv5%26timestamp%3D202607221440"
+        },
+        "ownerMessage": "협재 바다와 가까운 단밤에서 깨끗하고 편안한 휴식과 즐거운 제주 여행의 추억을 만들어보세요."
+    },
+    {
+        "guestHouseId": 15,
+        "guestHouseName": "서론 게스트하우스",
+        "region": "중문",
+        "location": {
+            "lotNumberAddress": "제주 서귀포시 안덕면 사계리 3593-8",
+            "roadNameAddress": "제주 서귀포시 안덕면 사계신항로39번길 17-13 1층",
+            "coordinates": [126.322548, 33.249555]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "서론 게스트하우스는 여행자의 새로운 이야기가 시작되는 공간을 지향하는 감성적인 숙소입니다. 거실에는 LP 라운지가 마련되어 있으며, LP와 CD는 입실일 오후 6시부터 다음 날 오전 9시까지 감상할 수 있습니다. 매달 준비되는 질문지를 작성하며 자신의 생각과 이야기를 기록할 수도 있습니다.\n\n체크인은 오후 5시 이후, 체크아웃은 오전 11시 이전입니다. 연박 시 오전 11시부터 오후 3시까지 청소가 진행되어 외출해야 하며, 짐은 숙소에 보관할 수 있습니다. 음식은 공용공간에서만 이용할 수 있고, 주방에서는 간단한 취사와 라면 조리가 가능합니다.\n\n자정에는 전체 소등하며, 이후에는 큰 소음이 발생하는 행동과 흡연을 제외한 외출이 제한됩니다. 미성년자, 만 39세 이상, 반려동물은 이용할 수 없으며 과도한 음주는 금지됩니다.",
+        "amenities": ["파티", "주차장", "와이파이", "짐보관", "LP/CD 청음"],
+        "moods": ["감성_느좋", "소규모파티"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "23:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "서론 게스트하우스 공용공간",
+                "moods": ["음식", "대화"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "매일 오후 7시부터 11시까지 진행되는 자율 포틀럭 모임입니다. 각자 나누고 싶은 음식과 음료를 준비해 함께 식사하며 이야기를 나눕니다. 간단한 취사와 라면 조리가 가능하며 과음은 금지됩니다. 오후 11시부터 자정까지 설거지와 청소를 마친 뒤 전체 소등합니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "여성 도미토리A",
+                "type": "여성전용",
+                "headCount": 3,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 40000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 도미토리B",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 35000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 도미토리C",
+                "type": "여성전용",
+                "headCount": 6,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 도미토리A",
+                "type": "남성전용",
+                "headCount": 3,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 40000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 도미토리B",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 35000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 도미토리C",
+                "type": "남성전용",
+                "headCount": 6,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "010-9385-5391",
+            "instagramId": "seolon_zip",
+            "webSite": "https://litt.ly/seolon_zip?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGncSab9VD9oXwEVGy1m3DgbeOrTwwIPbaEMLa9f-QMhhpVzXlp4b6PJytaeuc_aem_PpBuvsKcUaw8qcMNyjGfxQ",
+            "reservationUrl": "https://litt.ly/seolon_zip?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGncSab9VD9oXwEVGy1m3DgbeOrTwwIPbaEMLa9f-QMhhpVzXlp4b6PJytaeuc_aem_PpBuvsKcUaw8qcMNyjGfxQ"
+        },
+        "ownerMessage": "제주 여행이 하나의 긴 이야기라면, 서론은 그 첫 문장이 되고 싶습니다."
+    },
+    {
+        "guestHouseId": 16,
+        "guestHouseName": "제철주택 게스트하우스",
+        "region": "제주시",
+        "location": {
+            "lotNumberAddress": "제주 제주시 삼도이동 251-9",
+            "roadNameAddress": "제주 제주시 남성로 158-3 제철주택",
+            "coordinates": [126.522564, 33.508917]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "제철주택은 제주공항과 동문시장 인근에 위치한 따뜻하고 편안한 분위기의 소규모 게스트하우스입니다. 객실은 도미토리 없이 1인실 7개와 2인실 2개로만 운영되어 혼자 또는 두 명이 조용히 머물기 좋습니다.\n\n1층에는 책을 읽거나 차를 마시며 쉴 수 있는 공용공간이 있고, 화장실과 샤워실은 각각 3개씩 마련되어 있습니다. 샴푸, 컨디셔너, 바디워시, 치약, 수건 등의 기본 세면용품도 제공합니다.\n\n체크인은 오후 5시, 체크아웃은 오전 11시입니다. 숙소에는 반려묘가 함께 생활하며, 20세부터 39세까지 이용할 수 있습니다.",
+        "amenities": ["파티", "와이파이", "바비큐장", "투어", "침대방"],
+        "moods": ["감성_느좋", "동물"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "18:00",
+                "endTime": "23:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "제철주택 공용공간",
+                "moods": ["음식", "대화"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "게스트들이 각자 나누고 싶은 음식이나 음료를 준비해 함께 즐기는 가벼운 포틀럭 모임입니다. 처음 만난 여행자들도 부담 없이 담소를 나누며 서로의 이야기를 공유할 수 있는 편안한 분위기를 지향합니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "1인실 (203호-209호)",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 50000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "2인실 (201호, 202호)",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 70000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "더블룸 2인실",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 70000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1378-1895",
+            "instagramId": "jechuljutaek",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/1023234201?placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607221603%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&c=14.55,0,0,0,dh"
+        },
+        "ownerMessage": "친구집이나 친척집에 온 것처럼 따뜻하고 편안한 제철주택에서 마음 놓고 쉬어가세요."
+    },
+    {
+        "guestHouseId": 17,
+        "guestHouseName": "함덕주택 게스트하우스",
+        "region": "제주시",
+        "location": {
+            "lotNumberAddress": "제주 제주시 조천읍 함덕리 965-8",
+            "roadNameAddress": "제주 제주시 조천읍 함덕16길 1-4 제주도게스트하우스 함덕주택",
+            "coordinates": [126.668611, 33.540352]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "함덕주택 게스트하우스는 함덕해수욕장에서 도보 약 3분 거리에 위치한 최대 정원 6명의 소규모 숙소입니다. 제주 감성이 담긴 단독주택을 현대적으로 재해석했으며, 1인실과 2인실만 운영하고 모든 객실에 개인 화장실이 마련되어 있습니다.\n\n객실에서는 무료 와이파이를 이용할 수 있고 수건, 치약, 비누, 샴푸, 린스, 바디워시 등의 기본 세면용품과 생수 500ml를 제공합니다. 체크인은 오후 4시 30분, 체크아웃은 오전 10시 30분입니다.\n\n숙소에는 강아지 함덕이가 함께 생활하고 있습니다. 게스트의 반려동물 동반 입실은 금지됩니다. 불멍 공간과 혼술바가 있어 게스트들이 함께 이용할 수 있습니다. 건물 내부는 전체 금연입니다.",
+        "amenities": ["파티", "주차장", "와이파이", "CCTV","바비큐장", "개별_화장실", "침대방", "신축"],
+        "moods": ["바닷가", "소규모파티"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "18:00",
+                "endTime": "23:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "함덕주택 공용공간 및 야외 불멍 공간",
+                "moods": ["음식", "대화", "불멍"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "최대 정원 6명의 게스트들이 함께 음식과 이야기를 나누는 소규모 불멍·포틀럭 모임입니다. 참여는 필수가 아닌 선택 사항이며, 정확한 운영 시간과 요일, 준비물은 숙소에 문의해야 합니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "동백 (1인실)",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "16:30",
+                "checkOutTime": "10:30",
+                "pricePerNight": 80000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "벚꽃 (1인실)",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "16:30",
+                "checkOutTime": "10:30",
+                "pricePerNight": 80000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "유채 (1인실)",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "16:30",
+                "checkOutTime": "10:30",
+                "pricePerNight": 80000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "해바라기 (2인실)",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "16:30",
+                "checkOutTime": "10:30",
+                "pricePerNight": 120000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "수국 (2인실)",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "16:30",
+                "checkOutTime": "10:30",
+                "pricePerNight": 120000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+
+        ],
+        "contact": {
+            "phoneNumber": "0507-1384-8558",
+            "instagramId": "hamdeokhouse",
+            "webSite": null,
+            "reservationUrl": "https://m.place.naver.com/accommodation/1915395545/room?entry=pll&businessCategory=guesthouse&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnyIeDb_b85dTEI09Gc3wZLnQKU7DYXuLFVulzuqgHAh-uA2c2uZndSW4DLZE_aem_snX6uNczi9O_3nnF1YDrhQ"
+        },
+        "ownerMessage": "함덕 바다와 가까운 제주 감성 공간에서 편안한 휴식과 소소한 만남을 즐겨보세요."
+    },
+
+    {
+        "guestHouseId": 18,
+        "guestHouseName": "세화온 게스트하우스",
+        "region": "성산_구좌",
+        "location": {
+            "lotNumberAddress": "제주 제주시 구좌읍 세화리 18",
+            "roadNameAddress": "제주 제주시 구좌읍 세화11길 18",
+            "coordinates": [126.861059, 33.522523]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "세화온 게스트하우스는 제주 동쪽 세화해변에 위치한 정원 11명의 소규모 숙소입니다. 혼자 또는 친구와 방문한 여행자들이 편안하게 대화하고 여행 정보와 일상을 나눌 수 있는 따뜻한 공간을 지향합니다.\n\n낮에는 활기차고 저녁에는 고즈넉한 세화 마을의 분위기를 느낄 수 있습니다. 숙소에는 실제로 사용할 수 있는 레트로 한글타자기가 마련되어 있어 편지나 방명록을 작성하며 특별한 추억을 남길 수 있습니다. 소등 시간은 12시입니다.",
+        "amenities": ["파티", "주차장", "와이파이"],
+        "moods": ["바닷가", "소규모파티"],
+        "parties": [
+            {
+                "type": "디너_파티",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "21:00",
+                "weeklyDays": [],
+                "place": "세화온 게스트하우스 혼술바",
+                "moods": ["음식", "술", "대화"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 30000,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "10명 남짓의 게스트들이 함께 저녁을 먹으며 여행과 일상에 관한 이야기를 나누는 소규모 저녁식사 파티입니다. 매일 달라지는 오마카세식 메뉴와 웰컴드링크인 세화하이볼 1잔을 제공하며, 술을 마시지 않는 경우 미리 요청하면 무알코올 음료로 준비합니다. 숙박 당일 받은 안내 문자를 확인한 후 문자로 신청해야 합니다. 알레르기나 먹지 못하는 재료는 미리 알리면 메뉴에 반영할 수 있습니다. 신청자가 3명 이하인 경우 저녁식사 대신 포틀럭으로 변경되며, 각자 먹을 음식을 준비해 오후 7시에 숙소 옆 혼술바 모지리에 모입니다. 혼술바는 오후 7시부터 다음 날 오전 1시까지 운영되고 외부 음식은 반입할 수 있지만 외부 주류는 반입할 수 없습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "1인실",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "17:00",
+                "checkOutTime": "10:30",
+                "pricePerNight": 40000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "2인실",
+                "type": "기타",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "10:30",
+                "pricePerNight": 30000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 2인실 (2층침대의 1층)",
+                "type": "여성전용",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "10:30",
+                "pricePerNight": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 2인실 (2층침대의 1층)",
+                "type": "남성전용",
+                "headCount": 2,
+                "checkInTime": "17:00",
+                "checkOutTime": "10:30",
+                "pricePerNight": 25000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "010-3417-3335",
+            "instagramId": "onguest_house",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/1270202089?placePath=%2Froom%3FadditionalHeight%3D76%26businessCategory%3Dguesthouse%26fromPanelNum%3D1%26locale%3Dko%26svcName%3Dmap_pcv5%26timestamp%3D202607221644&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "세화에서 우연히 만난 소중한 사람들과 음식과 이야기를 나누며 따뜻한 여행의 추억을 만들어보세요."
+    },
+
+    {
+        "guestHouseId": 19,
+        "guestHouseName": "구주택 게스트하우스",
+        "region": "제주시",
+        "location": {
+            "lotNumberAddress": "제주 제주시 조천읍 북촌리 283",
+            "roadNameAddress": "제주 제주시 조천읍 북촌14길 13-10 204동",
+            "coordinates": [126.699177, 33.548966]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "구주택 게스트하우스는 함덕해수욕장 인근 북촌에 위치한 따뜻하고 포근한 분위기의 소규모 숙소입니다. 각 침대에 개인 콘센트가 있으며 세면용품, 수건, 이어플러그, 드라이기, 고데기 등의 비품을 제공합니다. 공용공간에는 안전을 위한 CCTV가 설치되어 있습니다.\n\n체크인은 오후 5시부터 11시까지, 체크아웃은 오전 11시이며 체크인 전후 짐 보관이 가능합니다. 자정 이후에는 전체 소등하며 외부 출입과 공용공간 이용, 샤워 및 드라이기 사용이 제한됩니다.\n\n20대와 30대만 이용할 수 있고 일행은 최대 3인까지 예약 가능합니다. 객실 내 취식과 건물 및 테라스 내 흡연은 금지됩니다.",
+        "amenities": ["파티", "주차장", "와이파이", "CCTV", "짐보관", "복층"],
+        "moods": ["감성_느좋", "소규모파티"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "20:00",
+                "endTime": "22:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "구주택 게스트하우스 공용공간",
+                "moods": ["음식", "술", "대화"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "매일 오후 8시부터 10시까지 게스트들이 준비한 음식을 나누며 대화하는 포틀럭 모임입니다. 음식은 함께 나눠 먹을 수 있는 메뉴로 준비하고 오후 7시 30분까지 1층 테이블이나 스태프에게 전달해야 합니다. 간단한 조리는 사전에 요청하면 가능하며, 딱새우는 머리가 손질된 경우에만 반입할 수 있습니다. 20도 이상의 주류는 반입할 수 없고 과도한 음주는 제한됩니다. 오후 10시 이후에는 뒷정리와 설거지를 진행한 뒤 2층 공용 거실에서 2차 모임을 이어갈 수 있습니다. 자정에 전체 소등하며 먼저 쉬는 이용객이 없고 모두가 동의하는 경우에만 오전 1시까지 연장할 수 있습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "여성 4인실",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 33000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 4인실",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 33000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "2,3인방",
+                "type": "기타",
+                "headCount": 3,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 43000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1384-0719",
+            "instagramId": "9_jutaek",
+            "webSite": "https://blog.naver.com/9_jutaek",
+            "reservationUrl": "https://m.place.naver.com/accommodation/1803247229/room?businessCategory=guesthouse&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnSMsM6c2c7iSZtQXDfNDVBtUXhD0e6GLLOrhvvKPqzVvYmmdAybJOaMFpgyg_aem_6fBI_nPDu8HwMErUgzZ_oA"
+        },
+        "ownerMessage": "서로를 배려하며 따뜻하고 포근한 구주택에서 편안하게 쉬고, 여행자들과 소소한 이야기를 나눠보세요."
+    },
+
+    {
+        "guestHouseId": 20,
+        "guestHouseName": "스테이튠 게스트하우스",
+        "region": "성산_구좌",
+        "location": {
+            "lotNumberAddress": "제주 서귀포시 성산읍 성산리 181-1",
+            "roadNameAddress": "제주 서귀포시 성산읍 성산중앙로 43 1층, 2층",
+            "coordinates": [126.933467, 33.463741]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "스테이튠 게스트하우스는 성산일출봉 정류장 인근에 위치한 음악 콘셉트의 호텔형 게스트하우스입니다. 성산일출봉까지 도보 약 3분 거리이며, 섭지코지와 우도 등 제주 동쪽 여행지를 둘러보기 좋습니다.\n\n모든 객실에는 개인 화장실과 샤워실이 마련되어 있으며 호텔식 침구를 매일 세탁해 제공합니다. 객실 내 무료 와이파이를 이용할 수 있고 수건, 생수, 드라이기, 거울, 이어플러그 등의 비품도 제공합니다. 체크인은 오후 4시, 체크아웃은 오전 11시이며 체크인 전후 짐 보관이 가능합니다.\n\n지하에는 하이엔드 오디오와 200인치 스크린을 갖춘 뮤직바 TUNED가 있으며, 투숙객은 모든 메뉴를 10% 할인받을 수 있습니다. 뮤직바 운영으로 객실에 일부 소음이 들릴 수 있으며, 밤 11시에는 전체 소등합니다. 건물 외부 전용 주차장에 최대 12대까지 무료 주차할 수 있습니다.",
+        "amenities": ["파티", "주차장", "와이파이", "개별_화장실", "짐보관"],
+        "moods": ["감성_느좋", "소규모파티"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "19:00",
+                "endTime": "23:00",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "스테이튠 게스트하우스 별도 공용공간",
+                "moods": ["음식", "대화", "불멍", "게임"],
+                "isExternalGuestAllowed": true,
+                "guestFee": 10000,
+                "externalGuestFee": 15000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "오후 7시부터 11시까지 별도의 공용공간에서 진행되는 포틀럭·불멍 모임입니다. 늦게 참여할 수 있지만 오후 9시 전까지 도착하는 것을 권장하며, 오후 10시부터 불멍을 진행합니다. 영어 이름 명찰과 스몰토크 주제 뽑기, 간단한 게임이 준비되며 불멍에서는 마시멜로, 스파클 폭죽, 오로라 가루를 제공합니다. 기상 악화나 하절기에는 실내 불멍으로 대체됩니다. 최근에는 거의 매일 열리고 있으나, 참여 인원이 2명 미만이면 취소될 수 있습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "ROOM 203 (여성 도미토리)",
+                "type": "여성전용",
+                "headCount": 4,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 29900,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "ROOM 205 (남성 도미토리)",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 29900,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "ROOM 201 (1인실/성산일출봉 뷰)",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 64900,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "ROOM 105 (1인실/더블 사이즈)",
+                "type": "기타",
+                "headCount": 1,
+                "checkInTime": "16:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 54900,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1340-3898",
+            "instagramId": "staytuned_jeju",
+            "webSite": null,
+            "reservationUrl": "https://map.naver.com/p/entry/place/1032273867?placePath=%2Froom%3FfromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202607221907%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dguesthouse&c=15.00,0,0,0,dh"
+        },
+        "ownerMessage": "Tune your STAY. 음악을 통해 서로의 이야기를 나누며 제주에서 특별한 기억을 만들어보세요."
+    },
+    {
+        "guestHouseId": 21,
+        "guestHouseName": "무감각 게스트하우스",
+        "region": "성산_구좌",
+        "location": {
+            "lotNumberAddress": "제주 제주시 구좌읍 하도리 3209-3",
+            "roadNameAddress": "제주 제주시 구좌읍 면수2길 7 무감각",
+            "coordinates": [126.868432, 33.522053]
+        },
+        "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+        "introduction": "무감각 게스트하우스는 세화의 조용한 동네에 위치한 최대 정원 10명의 소규모 숙소입니다. 불필요한 감각은 비우고 필요한 감정만 남겨두는 편안한 쉼의 공간을 지향합니다.\n\n체크인은 오후 5시부터 11시까지, 체크아웃은 오전 11시입니다. 오전 11시부터 오후 5시까지는 객실 청소 시간이며, 연박 이용객도 해당 시간에는 객실을 비워야 합니다. 공용공간은 오후 11시 30분까지 이용할 수 있고 자정에는 전체 소등합니다.\n\n38세 이상과 미성년자는 이용할 수 없으며, 4인 이상 단체와 반려동물의 숙박도 제한됩니다. 오후 10시 이후에는 주변과 다른 이용객을 위해 큰 소음이 발생하지 않도록 주의해야 합니다.",
+        "amenities": ["파티", "주차장", "와이파이", "도미토리"],
+        "moods": ["조용한", "소규모파티"],
+        "parties": [
+            {
+                "type": "포틀럭",
+                "otherPartyType": null,
+                "startTime": "19:30",
+                "endTime": "23:30",
+                "weeklyDays": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+                "place": "무감각 게스트하우스 공용공간",
+                "moods": ["음식", "술", "대화"],
+                "isExternalGuestAllowed": false,
+                "guestFee": 0,
+                "externalGuestFee": null,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"],
+                "information": "오후 7시 30분부터 11시 30분까지 최대 10명이 함께 음식과 이야기를 나누는 소규모 포틀럭 모임입니다. 입실 당일 안내 문자를 확인한 뒤 오후 2시까지 참석 여부를 회신해야 합니다. 각자 10,000원 이상의 포장 또는 배달 음식을 준비하며 별도의 상차림 비용은 없습니다. 취사는 불가능하고 주류와 음료는 본인 주량에 맞게 준비해야 합니다. 술이나 이성과의 만남을 주목적으로 하는 분위기는 지양하며, 과도한 음주로 다른 이용객에게 불편을 주면 퇴실 조치될 수 있습니다."
+            }
+        ],
+        "rooms": [
+            {
+                "name": "1인실",
+                "type": "여성전용",
+                "headCount": 1,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 60000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "여성 도미토리",
+                "type": "여성전용",
+                "headCount": 3,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 35000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            },
+            {
+                "name": "남성 도미토리",
+                "type": "남성전용",
+                "headCount": 4,
+                "checkInTime": "17:00",
+                "checkOutTime": "11:00",
+                "pricePerNight": 35000,
+                "imageUrls": ["https://velog.velcdn.com/images/turtlestory/post/d72eb799-2bab-40a9-b18d-0dd7d8f9b5ca/image.png"]
+            }
+        ],
+        "contact": {
+            "phoneNumber": "0507-1427-2200",
+            "instagramId": "mugamgak_jeju",
+            "webSite": null,
+            "reservationUrl": "https://m.place.naver.com/accommodation/2043139895/room?businessCategory=guesthouse&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPOTM2NjE5NzQzMzkyNDU5AAGnkc1C_17oJcjqs6Ld4GmWEwKfuPbbBR5WGZ5xV98UGlbetxZ7-EaaSA07_PU_aem_liglKUbftnOph3AN1DZ4eQ"
+        },
+        "ownerMessage": "불필요한 감각은 비우고, 필요한 감정만 남겨두는 무감각에서 편안하게 쉬어가세요."
     }
 ]

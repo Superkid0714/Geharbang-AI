@@ -71,7 +71,8 @@ class GuesthouseRecommendationTest(unittest.TestCase):
             "distance": 0.1,
         }]
 
-        answer, result = answer_guesthouse_chat("제주시 조용한 게하 추천해줘")
+        with patch("src.guesthouses.query_analyzer._generate_gemini_analysis", side_effect=RuntimeError("offline")):
+            answer, result = answer_guesthouse_chat("제주시 조용한 게하 추천해줘")
 
         self.assertIn("제주시 최신로 1", answer)
         self.assertNotIn("제주시 예전로 9", answer)
