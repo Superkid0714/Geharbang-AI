@@ -10,6 +10,9 @@
 서비스 기능을 변경하면 안내 원문과 last_verified를 확인하고 `python rebuild_index.py --domain service-guide`로 운영 인덱스도 갱신한다.
 archive의 과거 계획은 서비스 가이드 색인에 포함하지 않는다.
 
+운영 컨테이너에서 별도 프로세스로 인덱스를 전체 재구축하면 실행 중 API가 이전 Chroma 세그먼트를 참조할 수 있다.
+재구축 완료 후 `docker compose -p geharbang-rag -f docker-compose.prod.yml restart rag-ai`를 실행하고 `/ready`뿐 아니라 실제 서비스 안내 질문까지 확인한다.
+
 게하르방의 AI 채팅 프로젝트입니다. 현재 공통 라우터가 질문을 게스트하우스,
 스텝 공고, 제주 관광, 게하르방 이용 안내로 분류합니다. 실제 RAG 답변은 우선
 게스트하우스와 스텝 공고는 백엔드 DB의 활성 데이터에 연결되어 있고,
