@@ -42,6 +42,8 @@ def answer_chat(
         answer, next_result = answer_staff_chat(query, previous_result)
         if next_result is not None:
             current_state.domain_states[ChatDomain.STAFF_STEP] = next_result
+        else:
+            current_state.domain_states.pop(ChatDomain.STAFF_STEP, None)
         return ChatResponse(answer, decision.domain, decision.confidence), current_state
 
     if decision.domain == ChatDomain.GEHARBANG_SERVICE:

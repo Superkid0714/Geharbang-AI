@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from src.chat.persona import GEHARBANG_TONE_RULES
 from src.guesthouses.recommender import _generate_gemini_answer
-from src.staff_steps.data_loader import load_staff_recruitment, load_staff_recruitments
+from src.staff_steps.data_loader import StaffRecruitmentUnavailable, load_staff_recruitment, load_staff_recruitments
 from src.staff_steps.document_builder import build_staff_recruitment_document, build_staff_recruitment_documents
 from src.staff_steps.vector_store import search_staff_recruitments
 from src.staff_steps.structured_filter import extract_staff_conditions, filter_staff_recruitments
@@ -15,8 +15,17 @@ def answer_staff_chat(query: str, previous_result: dict | None = None) -> tuple[
     if not isinstance(query, str) or not query.strip():
         raise ValueError("query must not be empty")
 
-    if previous_result is not None and any(marker in query for marker in FOLLOW_UP_MARKERS):
-        result = _load_fresh_staff_result(previous_result)
+    if any(marker in query for marker in FOLLOW_UP_MARKERS):
+        if previous_result is None:
+            return "지금은 어떤 공고를 말씀하시는지 확인할 수 없어요. 원하는 지역과 근무 기간을 알려주시면 새 공고를 찾아볼게요.", None
+        try:
+            result = _load_fresh_staff_result(previous_result)
+        except StaffRecruitmentUnavailable:
+            return (
+                "이전에 안내한 공고는 현재 모집 정보를 확인할 수 없어요. "
+                "비활성화되었거나 삭제되었을 수 있어요. 원하는 지역과 근무 기간을 알려주시면 다른 공고를 찾아볼게요.",
+                None,
+            )
     else:
         conditions = extract_staff_conditions(query)
         current_items = load_staff_recruitments()

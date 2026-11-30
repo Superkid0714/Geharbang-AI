@@ -10,6 +10,10 @@ from urllib.request import Request, urlopen
 DEFAULT_BACKEND_BASE_URL = "http://localhost:8080"
 
 
+class StaffRecruitmentUnavailable(RuntimeError):
+    """The backend no longer exposes this posting as an active recruitment."""
+
+
 def load_staff_recruitments(
     backend_base_url: str | None = None,
     ai_data_key: str | None = None,
@@ -59,6 +63,8 @@ def load_staff_recruitment(
         with urlopen(request, timeout=timeout) as response:
             item = json.load(response)
     except HTTPError as error:
+        if error.code == 404:
+            raise StaffRecruitmentUnavailable("현재 조회할 수 없는 스텝 공고입니다.") from error
         raise RuntimeError(f"스텝 공고 API가 HTTP {error.code}를 반환했습니다.") from error
     except (URLError, TimeoutError, OSError) as error:
         raise RuntimeError(f"백엔드 스텝 공고 API에 연결할 수 없습니다: {error}") from error
