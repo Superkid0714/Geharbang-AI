@@ -113,6 +113,7 @@ class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
     sessionId: str | None = Field(default=None, max_length=100)
     context: dict[str, Any] | None = None
+    stateless: bool = False
 
 
 class ChatResponseBody(BaseModel):
@@ -155,8 +156,10 @@ def ready() -> dict:
 
 
 @app.post("/chat", response_model=ChatResponseBody)
-def chat(request: ChatRequest) -> ChatResponseBody:
-    session_id, state = _load_conversation_state(request.sessionId, request.context)
+def chat(request: ChatRequest, x_ai_data_key: str | None = Header(default=None)) -> ChatResponseBody:
+    if request.stateless:
+        _verify_sync_key(x_ai_data_key or "")
+    session_id, state = _load_conversation_state(request.sessionId, request.context, request.stateless)
 
     try:
         # BGE-M3 is shared in-process; serialize inference to avoid model races.
@@ -165,7 +168,7 @@ def chat(request: ChatRequest) -> ChatResponseBody:
     except (ValueError, RuntimeError, ImportError) as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
 
-    return _save_session_and_build_response(session_id, response, next_state)
+    return _save_session_and_build_response(session_id, response, next_state, request.stateless)
 
 
 @app.post("/chat/image", response_model=ChatResponseBody)
@@ -174,7 +177,11 @@ def chat_with_image(
     sessionId: str | None = Form(default=None, max_length=100),
     context: str | None = Form(default=None),
     image: UploadFile = File(...),
+    stateless: bool = Form(default=False),
+    x_ai_data_key: str | None = Header(default=None),
 ) -> ChatResponseBody:
+    if stateless:
+        _verify_sync_key(x_ai_data_key or "")
     received_mime_type = (image.content_type or "").split(";", 1)[0].strip().lower()
     if received_mime_type not in SUPPORTED_CHAT_IMAGE_TYPES:
         raise HTTPException(status_code=415, detail="지원하지 않는 이미지 형식입니다.")
@@ -206,7 +213,7 @@ def chat_with_image(
             raise HTTPException(status_code=400, detail="대화 문맥은 JSON 객체여야 합니다.")
         context_payload = parsed_context
 
-    session_id, state = _load_conversation_state(sessionId, context_payload)
+    session_id, state = _load_conversation_state(sessionId, context_payload, stateless)
     try:
         with _bounded_inference():
             image_description = describe_chat_image(image_bytes, mime_type, message)
@@ -218,14 +225,19 @@ def chat_with_image(
     except (ValueError, RuntimeError, ImportError) as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
 
-    return _save_session_and_build_response(session_id, response, next_state)
+    return _save_session_and_build_response(session_id, response, next_state, stateless)
 
 
 def _load_conversation_state(
     requested_session_id: str | None,
     context: dict[str, Any] | None,
+    stateless: bool = False,
 ) -> tuple[str, ConversationState]:
     session_id = requested_session_id or str(uuid.uuid4())
+    # 로그인 문맥은 백엔드가 소유권을 확인한 DB 값만 사용한다.
+    # 익명 세션이 같은 ID를 사용하더라도 서로 읽거나 덮어쓰지 않는다.
+    if stateless:
+        return session_id, deserialize_conversation_state(context)
     with _sessions_lock:
         _evict_expired_sessions_locked()
         saved_session = _sessions.get(session_id)
@@ -241,12 +253,14 @@ def _save_session_and_build_response(
     session_id: str,
     response: Any,
     next_state: ConversationState,
+    stateless: bool = False,
 ) -> ChatResponseBody:
-    with _sessions_lock:
-        _sessions[session_id] = (time.monotonic(), next_state)
-        if len(_sessions) > MAX_SESSIONS:
-            oldest_session_id = min(_sessions, key=lambda key: _sessions[key][0])
-            del _sessions[oldest_session_id]
+    if not stateless:
+        with _sessions_lock:
+            _sessions[session_id] = (time.monotonic(), next_state)
+            if len(_sessions) > MAX_SESSIONS:
+                oldest_session_id = min(_sessions, key=lambda key: _sessions[key][0])
+                del _sessions[oldest_session_id]
 
     return ChatResponseBody(
         sessionId=session_id,
