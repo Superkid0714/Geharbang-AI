@@ -36,17 +36,5 @@ def answer_general_chat(query: str) -> str:
 {query}
 """
 
-    from src.chat.gemini_client import create_gemini_client
-    client = create_gemini_client(api_key)
-    try:
-        response = client.models.generate_content(
-            model=os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
-            contents=prompt,
-        )
-    except Exception as error:
-        raise RuntimeError("Gemini 일반 답변 생성 중 오류가 발생했습니다.") from error
-
-    text = getattr(response, "text", None)
-    if isinstance(text, str) and text.strip():
-        return text.strip().replace("**", "")
-    raise RuntimeError("Gemini가 일반 질문에 대한 답변을 반환하지 않았습니다.")
+    from src.chat.gemini_client import generate_text
+    return generate_text(api_key, os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL), prompt).replace("**", "")

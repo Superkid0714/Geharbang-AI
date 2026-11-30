@@ -9,6 +9,7 @@ from src.guesthouses.document_builder import build_guesthouse_document, build_gu
 from src.guesthouses.structured_filter import extract_structured_conditions, filter_guesthouses
 from src.guesthouses.vector_store import search_guesthouses
 from src.guesthouses.query_analyzer import analyze_recommendation_query
+from src.chat.gemini_client import GeminiGenerationError, generate_text
 
 
 DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite"
@@ -64,7 +65,7 @@ def answer_guesthouse_chat(
             )
         fresh_result = _load_fresh_guesthouse_result(previous_result)
         prompt = _build_detail_prompt(query=query, result=fresh_result)
-        return _generate_gemini_answer(prompt), fresh_result
+        return _guesthouse_answer(prompt, fresh_result), fresh_result
 
     current_guesthouses = load_guesthouses_from_backend()
     analysis = analyze_recommendation_query(query)
@@ -111,7 +112,18 @@ def answer_guesthouse_chat(
         prompt = _build_detail_prompt(query=query, result=result)
     else:
         prompt = _build_recommendation_prompt(query=query, result=result)
-    return _generate_gemini_answer(prompt), result
+    return _guesthouse_answer(prompt, result), result
+
+
+def _guesthouse_answer(prompt: str, result: dict) -> str:
+    try:
+        return _generate_gemini_answer(prompt)
+    except GeminiGenerationError as error:
+        if not error.retryable:
+            raise
+        return (f"지금은 AI 설명을 완성하기 어려워 등록된 정보만 안내해요. "
+                f"현재 조건으로 확인된 숙소는 {result['guestHouseName']}예요. "
+                "가격과 운영 조건은 상세 화면에서 확인해 주세요.")
 
 
 def _generate_gemini_answer(prompt: str) -> str:
@@ -128,21 +140,7 @@ def _generate_gemini_answer(prompt: str) -> str:
         raise ValueError(MISSING_GEMINI_API_KEY_MESSAGE)
 
     model_name = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
-    from src.chat.gemini_client import create_gemini_client
-    client = create_gemini_client(api_key)
-
-    try:
-        response = client.models.generate_content(
-            model=model_name,
-            contents=prompt,
-        )
-    except Exception as error:
-        raise RuntimeError("Gemini 답변 생성 중 오류가 발생했습니다.") from error
-
-    text = getattr(response, "text", None)
-    if isinstance(text, str) and text.strip():
-        return _clean_generated_answer(text)
-    return _clean_generated_answer(str(response))
+    return _clean_generated_answer(generate_text(api_key, model_name, prompt))
 
 
 def _route_query_with_llm(query: str, has_previous_result: bool) -> str:

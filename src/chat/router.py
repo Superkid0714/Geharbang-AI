@@ -71,6 +71,8 @@ def route_chat_query(
 
     if use_llm_fallback and os.getenv("GEMINI_API_KEY"):
         decision = _route_with_gemini(query, active_domain)
+        if decision.reason == "llm_routing_failed" and best_score > 0 and best_score > second_score:
+            return RouteDecision(best_domain, 0.62, "weak_keyword_after_provider_failure")
         if (
             decision.domain == ChatDomain.STAFF_STEP
             and not _has_staff_domain_evidence(normalized, active_domain)

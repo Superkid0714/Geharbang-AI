@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from src.chat.persona import GEHARBANG_TONE_RULES
+from src.chat.gemini_client import GeminiGenerationError
 from src.guesthouses.recommender import _generate_gemini_answer
 from src.staff_steps.data_loader import StaffRecruitmentUnavailable, load_staff_recruitment, load_staff_recruitments
 from src.staff_steps.document_builder import build_staff_recruitment_document, build_staff_recruitment_documents
@@ -59,7 +60,15 @@ def answer_staff_chat(query: str, previous_result: dict | None = None) -> tuple[
         if any(keyword in query.replace(" ", "") for keyword in ["평점", "리뷰좋은", "후기좋은", "리뷰많은", "후기많은"]):
             result = _select_by_reviews(query, list(current_documents.values()))
 
-    return _generate_gemini_answer(_build_prompt(query, result)), result
+    try:
+        answer = _generate_gemini_answer(_build_prompt(query, result))
+    except GeminiGenerationError as error:
+        if not error.retryable:
+            raise
+        answer = ("지금은 AI 설명을 완성하기 어려워 등록된 정보만 안내해요. "
+                  f"현재 조건으로 확인된 공고는 {result['guestHouseName']}의 '{result['title']}'예요. "
+                  "근무 조건과 모집 상태는 상세 화면에서 확인해 주세요.")
+    return answer, result
 
 
 def _select_by_reviews(query: str, documents: list[dict]) -> dict:
