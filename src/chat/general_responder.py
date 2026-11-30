@@ -36,7 +36,8 @@ def answer_general_chat(query: str) -> str:
 {query}
 """
 
-    client = genai.Client(api_key=api_key)
+    from src.chat.gemini_client import create_gemini_client
+    client = create_gemini_client(api_key)
     try:
         response = client.models.generate_content(
             model=os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),

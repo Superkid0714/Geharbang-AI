@@ -128,7 +128,8 @@ def _generate_gemini_answer(prompt: str) -> str:
         raise ValueError(MISSING_GEMINI_API_KEY_MESSAGE)
 
     model_name = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
-    client = genai.Client(api_key=api_key)
+    from src.chat.gemini_client import create_gemini_client
+    client = create_gemini_client(api_key)
 
     try:
         response = client.models.generate_content(

@@ -114,7 +114,8 @@ def _route_with_gemini(query: str, active_domain: ChatDomain | None) -> RouteDec
 JSON만 출력하세요: {{"domain":"guesthouse","confidence":0.95,"reason":"짧은 이유"}}
 """
     try:
-        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        from src.chat.gemini_client import create_gemini_client
+        client = create_gemini_client(os.environ["GEMINI_API_KEY"], timeout_ms=10000)
         response = client.models.generate_content(
             model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
             contents=prompt,
@@ -123,7 +124,7 @@ JSON만 출력하세요: {{"domain":"guesthouse","confidence":0.95,"reason":"짧
         domain = ChatDomain(payload["domain"])
         confidence = max(0.0, min(1.0, float(payload.get("confidence", 0.7))))
         return RouteDecision(domain, confidence, str(payload.get("reason", "llm")))
-    except (KeyError, TypeError, ValueError, json.JSONDecodeError, RuntimeError):
+    except Exception:
         return RouteDecision(ChatDomain.OUT_OF_SCOPE, 0.4, "llm_routing_failed")
 
 

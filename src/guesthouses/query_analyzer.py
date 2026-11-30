@@ -249,7 +249,8 @@ def _generate_gemini_analysis(prompt: str) -> str:
         raise RuntimeError("GEMINI_API_KEY is not set")
 
     model_name = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
-    client = genai.Client(api_key=api_key)
+    from src.chat.gemini_client import create_gemini_client
+    client = create_gemini_client(api_key, timeout_ms=10000)
     response = client.models.generate_content(
         model=model_name,
         contents=prompt,

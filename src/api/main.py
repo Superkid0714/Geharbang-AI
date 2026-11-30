@@ -7,6 +7,8 @@ import time
 import uuid
 import secrets
 import json
+import contextlib
+import faulthandler
 from typing import Any
 
 from dotenv import load_dotenv
@@ -68,6 +70,20 @@ SUPPORTED_CHAT_IMAGE_TYPES = {
 _sessions: dict[str, tuple[float, ConversationState]] = {}
 _sessions_lock = threading.Lock()
 _inference_lock = threading.Lock()
+
+
+@contextlib.contextmanager
+def _bounded_inference():
+    if not _inference_lock.acquire(timeout=5):
+        raise HTTPException(status_code=503, detail="AI is busy; retry shortly")
+    started = time.monotonic()
+    faulthandler.dump_traceback_later(25)
+    try:
+        yield
+    finally:
+        faulthandler.cancel_dump_traceback_later()
+        _inference_lock.release()
+        logger.info("AI chat inference completed in %.2fs", time.monotonic() - started)
 _reconciliation_stop = threading.Event()
 _reconciliation_thread: threading.Thread | None = None
 _reconciliation_status: dict[str, object] = {
@@ -140,7 +156,7 @@ def chat(request: ChatRequest) -> ChatResponseBody:
 
     try:
         # BGE-M3 is shared in-process; serialize inference to avoid model races.
-        with _inference_lock:
+        with _bounded_inference():
             response, next_state = answer_chat(request.message, state)
     except (ValueError, RuntimeError, ImportError) as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
@@ -187,7 +203,7 @@ async def chat_with_image(
 
     session_id, state = _load_conversation_state(sessionId, context_payload)
     try:
-        with _inference_lock:
+        with _bounded_inference():
             image_description = describe_chat_image(image_bytes, mime_type, message)
             enriched_query = (
                 f"{message}\n\n"
