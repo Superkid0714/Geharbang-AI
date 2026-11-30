@@ -75,7 +75,11 @@ _inference_lock = threading.Lock()
 @contextlib.contextmanager
 def _bounded_inference():
     if not _inference_lock.acquire(timeout=5):
-        raise HTTPException(status_code=503, detail="AI is busy; retry shortly")
+        raise HTTPException(
+            status_code=503,
+            detail={"code": "AI_BUSY", "message": "AI 요청이 많아 잠시 기다려 주세요.", "retryAfterSeconds": 5},
+            headers={"Retry-After": "5"},
+        )
     started = time.monotonic()
     faulthandler.dump_traceback_later(25)
     try:
@@ -165,7 +169,7 @@ def chat(request: ChatRequest) -> ChatResponseBody:
 
 
 @app.post("/chat/image", response_model=ChatResponseBody)
-async def chat_with_image(
+def chat_with_image(
     message: str = Form(..., min_length=1, max_length=1000),
     sessionId: str | None = Form(default=None, max_length=100),
     context: str | None = Form(default=None),
@@ -180,7 +184,8 @@ async def chat_with_image(
         else received_mime_type
     )
 
-    image_bytes = await image.read(MAX_CHAT_IMAGE_BYTES + 1)
+    # 파일 읽기·이미지 분석·추론 대기는 모두 작업 스레드에서 실행한다.
+    image_bytes = image.file.read(MAX_CHAT_IMAGE_BYTES + 1)
     if len(image_bytes) > MAX_CHAT_IMAGE_BYTES:
         raise HTTPException(status_code=413, detail="이미지는 5MB 이하만 가능합니다.")
     if not image_bytes:
