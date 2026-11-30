@@ -1,5 +1,15 @@
 # Geharbang RAG
 
+## 문서
+
+- 이 README: 실행·검색·동기화·배포의 기준
+- [서비스 안내 원문](data/service_guide/): 챗봇이 실제 답변 근거로 사용하는 사용자 안내
+- [대화 원칙](docs/CHATBOT_PERSONA.md), [제주 관광 PDF 운영](docs/jeju-travel-rag.md)
+- [남은 작업](docs/ROADMAP.md)
+
+서비스 기능을 변경하면 안내 원문과 last_verified를 확인하고 `python rebuild_index.py --domain service-guide`로 운영 인덱스도 갱신한다.
+archive의 과거 계획은 서비스 가이드 색인에 포함하지 않는다.
+
 게하르방의 AI 채팅 프로젝트입니다. 현재 공통 라우터가 질문을 게스트하우스,
 스텝 공고, 제주 관광, 게하르방 이용 안내로 분류합니다. 실제 RAG 답변은 우선
 게스트하우스와 스텝 공고는 백엔드 DB의 활성 데이터에 연결되어 있고,
